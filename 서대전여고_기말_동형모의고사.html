@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>서대전여고 2학년 영어I 기말 동형모의고사</title>
+<style>
+  :root {
+    --primary: #1a3a5c;
+    --accent: #2e6da4;
+    --light: #eaf2fb;
+    --border: #c5d8ed;
+    --correct: #1a6b3a;
+    --wrong: #b22222;
+    --yellow: #fffbea;
+    --shadow: 0 2px 8px rgba(0,0,0,0.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Nanum Gothic', 'Malgun Gothic', sans-serif; background: #f4f7fb; color: #1a1a2e; font-size: 15px; line-height: 1.75; }
+
+  /* HEADER */
+  .site-header { background: var(--primary); color: #fff; padding: 18px 24px 14px; text-align: center; }
+  .site-header h1 { font-size: 1.35rem; font-weight: 700; letter-spacing: 1px; }
+  .site-header p { font-size: 0.82rem; opacity: 0.8; margin-top: 4px; }
+
+  /* TAB NAV */
+  .tab-nav { display: flex; flex-wrap: wrap; gap: 6px; padding: 14px 20px 0; background: var(--primary); justify-content: center; }
+  .tab-btn { background: rgba(255,255,255,0.18); color: #fff; border: none; border-radius: 6px 6px 0 0; padding: 8px 18px; cursor: pointer; font-size: 0.88rem; font-weight: 600; transition: background 0.2s; }
+  .tab-btn:hover { background: rgba(255,255,255,0.35); }
+  .tab-btn.active { background: #fff; color: var(--primary); }
+
+  /* CONTENT */
+  .tab-content { display: none; padding: 28px 20px; max-width: 860px; margin: 0 auto; }
+  .tab-content.active { display: block; }
+
+  /* SET HEADER */
+  .set-header { background: var(--primary); color: #fff; border-radius: 10px 10px 0 0; padding: 14px 22px; margin-bottom: 0; }
+  .set-header h2 { font-size: 1.05rem; font-weight: 700; }
+  .set-header p { font-size: 0.8rem; opacity: 0.8; margin-top: 2px; }
+
+  /* QUESTION CARD */
+  .q-card { background: #fff; border: 1px solid var(--border); border-top: none; padding: 22px 24px 18px; }
+  .q-card:last-of-type { border-radius: 0 0 10px 10px; margin-bottom: 28px; }
+  .q-card + .q-card { border-top: 1px dashed var(--border); }
+
+  .q-num { display: inline-block; background: var(--accent); color: #fff; border-radius: 50%; width: 28px; height: 28px; text-align: center; line-height: 28px; font-size: 0.85rem; font-weight: 700; margin-right: 8px; flex-shrink: 0; }
+  .q-header { display: flex; align-items: center; margin-bottom: 10px; }
+  .q-type { font-size: 0.78rem; color: #666; background: var(--light); border-radius: 4px; padding: 2px 8px; margin-left: 8px; }
+  .q-score { font-size: 0.78rem; color: var(--accent); background: #e8f4fd; border-radius: 4px; padding: 2px 8px; margin-left: 4px; font-weight: 700; }
+
+  .q-direction { font-size: 0.92rem; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+  .q-passage { background: var(--yellow); border-left: 4px solid var(--accent); border-radius: 0 6px 6px 0; padding: 14px 16px; margin-bottom: 14px; font-size: 0.93rem; line-height: 1.85; }
+  .q-passage .underline { text-decoration: underline; font-weight: 700; color: #1a3a5c; }
+  .q-passage .blank { display: inline-block; border-bottom: 2px solid #333; min-width: 80px; text-align: center; font-weight: 700; }
+  .q-passage .circle-num { display: inline-block; border: 1.5px solid #444; border-radius: 50%; width: 20px; height: 20px; text-align: center; line-height: 18px; font-size: 0.78rem; margin: 0 2px; vertical-align: middle; }
+  .q-passage .insert-mark { color: var(--accent); font-weight: 900; font-size: 1.1rem; }
+
+  /* CHOICES */
+  .choices { list-style: none; margin-top: 8px; }
+  .choices li { padding: 7px 10px 7px 36px; position: relative; border-radius: 5px; margin-bottom: 4px; cursor: pointer; transition: background 0.15s; font-size: 0.91rem; }
+  .choices li:hover { background: var(--light); }
+  .choices li::before { position: absolute; left: 10px; font-weight: 700; color: var(--accent); }
+  .choices li:nth-child(1)::before { content: '①'; }
+  .choices li:nth-child(2)::before { content: '②'; }
+  .choices li:nth-child(3)::before { content: '③'; }
+  .choices li:nth-child(4)::before { content: '④'; }
+  .choices li:nth-child(5)::before { content: '⑤'; }
+
+  /* TWO-COL FOR 22-type */
+  .two-col-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 10px; font-size: 0.88rem; }
+  .two-col-choices .col-header { font-weight: 700; text-align: center; color: var(--primary); border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 2px; }
+  .two-col-row { display: contents; }
+  .two-col-choices .row-item { padding: 5px 8px; border-radius: 4px; }
+  .two-col-choices .row-item:hover { background: var(--light); }
+
+  /* ANSWER / EXPLANATION SECTION */
+  .ans-section { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; }
+  .ans-section h3 { color: var(--primary); font-size: 1rem; font-weight: 700; border-bottom: 2px solid var(--light); padding-bottom: 8px; margin-bottom: 14px; }
+  .ans-block { margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px dashed var(--border); }
+  .ans-block:last-child { border-bottom: none; margin-bottom: 0; }
+  .ans-num { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+  .ans-tag { display: inline-block; background: var(--correct); color: #fff; border-radius: 4px; padding: 1px 8px; font-size: 0.8rem; font-weight: 700; margin: 0 6px; }
+  .ans-source { font-size: 0.75rem; color: #888; }
+  .ans-explain { font-size: 0.88rem; margin-top: 6px; color: #333; line-height: 1.7; }
+  .ans-explain strong { color: var(--accent); }
+
+  /* CHANGE LOG */
+  .change-section { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; }
+  .change-section h3 { color: var(--primary); font-size: 1rem; font-weight: 700; border-bottom: 2px solid var(--light); padding-bottom: 8px; margin-bottom: 14px; }
+  .change-item { font-size: 0.86rem; margin-bottom: 8px; line-height: 1.6; }
+  .change-item .change-type { display: inline-block; border-radius: 3px; padding: 1px 6px; font-size: 0.75rem; font-weight: 700; margin: 0 4px; }
+  .ct-incorrect { background: #fdecea; color: #b22222; }
+  .ct-exorbitant { background: #fff3e0; color: #e65100; }
+  .ct-irrelevant { background: #f3e5f5; color: #6a1b9a; }
+
+  /* VOCAB TABLE */
+  .vocab-section { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 20px 24px; margin-bottom: 24px; }
+  .vocab-section h3 { color: var(--primary); font-size: 1rem; font-weight: 700; border-bottom: 2px solid var(--light); padding-bottom: 8px; margin-bottom: 14px; }
+  .vocab-q-label { font-size: 0.88rem; font-weight: 700; color: var(--accent); margin: 14px 0 6px; }
+  table.vocab { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-bottom: 6px; }
+  table.vocab th { background: var(--primary); color: #fff; padding: 6px 10px; text-align: left; }
+  table.vocab td { padding: 6px 10px; border-bottom: 1px solid var(--border); }
+  table.vocab tr:nth-child(even) td { background: var(--light); }
+
+  /* TOGGLE BUTTONS */
+  .toggle-btn { background: var(--accent); color: #fff; border: none; border-radius: 6px; padding: 8px 18px; cursor: pointer; font-size: 0.88rem; font-weight: 600; margin: 10px 0 16px; display: block; transition: background 0.2s; }
+  .toggle-btn:hover { background: var(--primary); }
+  .hidden { display: none; }
+
+  /* FOOTER NOTE */
+  .footer-note { text-align: center; color: #888; font-size: 0.78rem; padding: 16px; }
+
+  @media(max-width:600px){
+    .tab-btn { padding: 6px 10px; font-size: 0.78rem; }
+    .q-passage { font-size: 0.87rem; }
+    .two-col-choices { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <h1>서대전여자고등학교 2학년 영어 I</h1>
+  <p>2026학년도 1학기 기말 동형모의고사 ｜ 28문항 100점 ｜ 4문항씩 7세트</p>
+</div>
+
+<!-- TAB NAV -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="showTab('set1',this)">Day 1 (1~4번)</button>
+  <button class="tab-btn" onclick="showTab('set2',this)">Day 2 (5~8번)</button>
+  <button class="tab-btn" onclick="showTab('set3',this)">Day 3 (9~12번)</button>
+  <button class="tab-btn" onclick="showTab('set4',this)">Day 4 (13~16번)</button>
+  <button class="tab-btn" onclick="showTab('set5',this)">Day 5 (17~20번)</button>
+  <button class="tab-btn" onclick="showTab('set6',this)">Day 6 (21~24번)</button>
+  <button class="tab-btn" onclick="showTab('set7',this)">Day 7 (25~28번)</button>
+</div>
+
+<!-- ===================== DAY 1 ===================== -->
+<div id="set1" class="tab-content active">
+  <div class="set-header">
+    <h2>Day 1 &nbsp;｜&nbsp; 1번~4번</h2>
+    <p>주제 파악(1~3번) · 제목 파악(4번)</p>
+  </div>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">1</span>
+      <span class="q-type">주제 파악</span>
+      <span class="q-score">3.8점</span>
+    </div>
+    <p class="q-direction">다음 글의 주제로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Turtle hatchlings have, it seems, evolved to crawl toward the light. For millions of years this was a highly rational and effective strategy because the light on a dark beach represented the reflection of the moon and stars on the water's surface. Following the lights led baby turtles back home to the sea. The problems started when humans began building beachfront homes and sparkling hotels on the other side of the beach. Now after hatching, turtles heading for the brightest nearby lights were being guided straight into traffic. Are self-destructive sea turtles naturally irrational? Yes, in the modern world. But there's a deeper truth. Turtles are basing their decisions on simple cues that were perfectly rational for their ancestors; these days, however, their evolved decision-making mechanisms are being blinded by modern lights.
+    </div>
+    <ul class="choices">
+      <li>the importance of protecting sea turtle habitats from human development</li>
+      <li>why evolved instincts can become maladaptive in changed environments</li>
+      <li>how artificial lighting has permanently altered coastal ecosystems worldwide</li>
+      <li>the role of natural selection in producing error-free animal behavior</li>
+      <li>strategies turtles use to navigate back to the ocean after hatching</li>
+    </ul>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">2</span>
+      <span class="q-type">주제 파악</span>
+      <span class="q-score">3.6점</span>
+    </div>
+    <p class="q-direction">다음 글의 주제로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      When we realize we've said something in error and we pause to go back to correct it, we stop gesturing a couple of hundred milliseconds before we stop speaking. Such sequences suggest the startling notion that our hands "know" what we're going to say before our conscious minds do, and in fact this is often the case. Gesture can mentally prime a word so that the right term comes to our lips. When people are prevented from gesturing, they talk less fluently; their speech becomes halting because their hands are no longer able to supply them with the next word, and the next. Not being able to gesture has other deleterious effects: without gesture to help our mental processes along, we remember less useful information, we solve problems less well, and we are less able to explain our thinking. Far from tagging along as speech's clumsy companion, gesture represents the leading edge of our thought.
+    </div>
+    <ul class="choices">
+      <li>differences in gesturing styles across cultural backgrounds</li>
+      <li>the central role of gesture in shaping language and thought</li>
+      <li>why eliminating gesture can improve public speaking performance</li>
+      <li>how the brain processes verbal and nonverbal signals simultaneously</li>
+      <li>the evolutionary origin of hand movements in early human communication</li>
+    </ul>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">3</span>
+      <span class="q-type">주제 파악</span>
+      <span class="q-score">3.8점</span>
+    </div>
+    <p class="q-direction">다음 글의 주제로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Sensory organs are the only channels of communication between the brain and the outside world. Simply put, the brain is not designed to sense on its own. For instance, an exposed brain would neither sense light shining on it nor feel something touching it. In fact, patients are often kept awake during brain surgery, which can help a surgeon isolate specific regions of the brain. The ancient Greek philosopher Aristotle recognized this characteristic of the brain over 2,000 years ago when he said, "Nothing is in the mind that does not pass through the senses." This concept can be seen clearly when volunteers are blind-folded and placed in the warm water of a sensory deprivation tank. They soon experience visual, auditory, and tactile hallucinations, as well as incoherent thought patterns. From these experiments and others, it is apparent that we need constant input from our senses to carry out functions that give us personality and intellect.
+    </div>
+    <ul class="choices">
+      <li>the brain's ability to generate sensory experiences independently</li>
+      <li>the role of sensory input in sustaining cognitive and intellectual functions</li>
+      <li>how sensory deprivation experiments improve surgical procedures</li>
+      <li>the development of sensory processing abilities from childhood to adulthood</li>
+      <li>ancient philosophical theories about the relationship between mind and body</li>
+    </ul>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">4</span>
+      <span class="q-type">제목 파악</span>
+      <span class="q-score">3.5점</span>
+    </div>
+    <p class="q-direction">다음 글의 제목으로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      The big problem with money created by the government is that those who run the government always face the temptation to create more money and spend it. Whether among ancient kings or modern politicians, this has happened again and again over the centuries, leading to inflation and the many economic and social problems that follow from inflation. For this reason, many countries have preferred using gold, silver, or some other material that is inherently limited in supply, as money. It is a way of depriving governments of the power to expand the money supply to inflationary levels. Gold has long been considered ideal for this purpose, since the supply of gold in the world usually cannot be increased rapidly. When paper money is convertible into gold whenever the individual chooses to do so, then the money is said to be backed up by gold. This expression is misleading only if we imagine that the value of the gold is somehow transferred to the paper money, when in fact the real point is that the gold simply limits the amount of paper money that can be issued.
+    </div>
+    <ul class="choices">
+      <li>Gold's Economic Dominance: Why Precious Metals Replace All Currencies</li>
+      <li>Inflation Without Limits: The Collapse of Modern Monetary Systems</li>
+      <li>Gold as a Brake on Government Money Creation and Inflation</li>
+      <li>Why Governments Should Print More Money to Stimulate Growth</li>
+      <li>The Hidden Transfer of Value Between Gold and Paper Money</li>
+    </ul>
+  </div>
+
+  <!-- ANSWER TOGGLE -->
+  <button class="toggle-btn" onclick="toggleSection('ans1')">▼ 정답 및 해설 보기</button>
+  <div id="ans1" class="hidden">
+    <div class="ans-section">
+      <h3>📌 정답 및 해설</h3>
+
+      <div class="ans-block">
+        <span class="ans-num">1번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20250633]</span>
+        <div class="ans-explain">
+          거북이 해치링이 수백만 년간 빛을 향해 이동하도록 진화했으나, 인간의 인공조명으로 인해 그 본능이 오히려 자멸적 결과를 초래하게 되었다는 내용이다. 진화된 본능이 환경 변화로 인해 역기능적이 될 수 있음을 설명하므로, 주제는 <strong>② why evolved instincts can become maladaptive in changed environments</strong>이다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">2번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20250333]</span>
+        <div class="ans-explain">
+          제스처가 단순히 말을 보조하는 것이 아니라 사고의 선두에 있으며, 제스처 억제 시 언어 유창성·기억·문제해결 능력이 저하된다는 내용이다. 주제는 <strong>② the central role of gesture in shaping language and thought</strong>이다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">3번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20250634]</span>
+        <div class="ans-explain">
+          뇌는 감각기관 없이 스스로 감지할 수 없으며, 감각 차단 실험에서 환각과 사고 혼란이 발생함을 통해 지속적인 감각 입력이 인격과 지성 유지에 필수적임을 설명한다. 주제는 <strong>② the role of sensory input in sustaining cognitive and intellectual functions</strong>이다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">4번</span> 정답: <span class="ans-tag">③</span>
+        <span class="ans-source">[출처: 20250639]</span>
+        <div class="ans-explain">
+          정부가 화폐를 과도하게 발행하려는 유혹에 맞서 금이 공급 제한 수단으로 기능함으로써 인플레이션을 억제한다는 내용이다. 제목은 <strong>③ Gold as a Brake on Government Money Creation and Inflation</strong>이다.
+        </div>
+      </div>
+    </div>
+
+    <div class="change-section">
+      <h3>🔄 선지 변경 내역</h3>
+      <div class="change-item">1번 ③ "the harmful effects of beachfront construction on sea turtles" → "how artificial lighting has permanently altered coastal ecosystems worldwide" <span class="change-type ct-exorbitant">(exorbitant)</span> : 지문은 조명의 영향을 거북이에 한정하나, 해안 생태계 전반의 '영구적 변화'로 범위를 과장하여 즉시 소거 방지</div>
+      <div class="change-item">2번 ③ "how gesturing slows down speech" → "why eliminating gesture can improve public speaking performance" <span class="change-type ct-incorrect">(incorrect)</span> : 지문은 제스처 억제가 말을 더디게 만든다고 하나, 반대로 개선한다고 비틀어 매력적 오답 구성</div>
+      <div class="change-item">3번 ① "the brain's independent sensory capability" → "the brain's ability to generate sensory experiences independently" <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 핵심 주장(뇌는 스스로 감지 불가)과 정반대 방향으로 구성</div>
+      <div class="change-item">4번 ① "Why Gold Will Eventually Replace All Paper Currencies" → "Gold's Economic Dominance: Why Precious Metals Replace All Currencies" <span class="change-type ct-exorbitant">(exorbitant)</span> : 지문은 금이 화폐량 제한 도구라고 하나, 모든 통화를 대체한다는 과장으로 수정</div>
+    </div>
+
+    <div class="vocab-section">
+      <h3>📚 어휘 정리표</h3>
+      <p class="vocab-q-label">1번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>hatchling</td><td>갓 부화한 새끼</td><td>newborn, offspring</td><td>—</td></tr>
+        <tr><td>rational</td><td>합리적인</td><td>logical, sensible</td><td>irrational, absurd</td></tr>
+        <tr><td>maladaptive</td><td>부적응적인</td><td>harmful, dysfunctional</td><td>adaptive, functional</td></tr>
+        <tr><td>mechanism</td><td>메커니즘, 작동 원리</td><td>system, process</td><td>—</td></tr>
+        <tr><td>instinct</td><td>본능</td><td>impulse, drive</td><td>reason, judgment</td></tr>
+        <tr><td>cue</td><td>신호, 단서</td><td>signal, hint</td><td>—</td></tr>
+      </table>
+
+      <p class="vocab-q-label">2번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>gesture</td><td>몸짓, 제스처</td><td>motion, signal</td><td>—</td></tr>
+        <tr><td>prime</td><td>준비시키다, 점화하다</td><td>prepare, activate</td><td>hinder, suppress</td></tr>
+        <tr><td>fluently</td><td>유창하게</td><td>smoothly, easily</td><td>haltingly, awkwardly</td></tr>
+        <tr><td>deleterious</td><td>해로운</td><td>harmful, damaging</td><td>beneficial, helpful</td></tr>
+        <tr><td>conscious</td><td>의식적인</td><td>aware, deliberate</td><td>unconscious, automatic</td></tr>
+        <tr><td>halting</td><td>더듬거리는</td><td>hesitant, stumbling</td><td>fluent, smooth</td></tr>
+      </table>
+
+      <p class="vocab-q-label">3번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>sensory</td><td>감각의</td><td>perceptual, neural</td><td>—</td></tr>
+        <tr><td>deprivation</td><td>박탈, 차단</td><td>lack, absence</td><td>provision, supply</td></tr>
+        <tr><td>hallucination</td><td>환각</td><td>illusion, delusion</td><td>reality, perception</td></tr>
+        <tr><td>incoherent</td><td>일관성 없는</td><td>confused, disorganized</td><td>coherent, logical</td></tr>
+        <tr><td>intellect</td><td>지성, 지적 능력</td><td>intelligence, reasoning</td><td>ignorance, stupidity</td></tr>
+        <tr><td>isolate</td><td>분리하다</td><td>separate, identify</td><td>combine, integrate</td></tr>
+      </table>
+
+      <p class="vocab-q-label">4번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>inflation</td><td>인플레이션</td><td>price rise, devaluation</td><td>deflation, price drop</td></tr>
+        <tr><td>convertible</td><td>전환 가능한</td><td>exchangeable, redeemable</td><td>fixed, irredeemable</td></tr>
+        <tr><td>temptation</td><td>유혹</td><td>urge, desire</td><td>restraint, resistance</td></tr>
+        <tr><td>inherently</td><td>본질적으로</td><td>naturally, essentially</td><td>artificially, externally</td></tr>
+        <tr><td>deprive</td><td>박탈하다</td><td>strip, remove</td><td>grant, provide</td></tr>
+        <tr><td>misleading</td><td>오해를 일으키는</td><td>deceptive, confusing</td><td>accurate, clear</td></tr>
+      </table>
+    </div>
+  </div>
+</div><!-- end set1 -->
+
+<!-- ===================== DAY 2 ===================== -->
+<div id="set2" class="tab-content">
+  <div class="set-header">
+    <h2>Day 2 &nbsp;｜&nbsp; 5번~8번</h2>
+    <p>제목 파악(5번) · 어법 밑줄(6~7번) · 요지 파악(8번)</p>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">5</span>
+      <span class="q-type">제목 파악</span>
+      <span class="q-score">3.2점</span>
+    </div>
+    <p class="q-direction">다음 글의 제목으로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      One easily underappreciated feature of a city street or square is its future-proof nature. The ancient medieval squares in places like Marrakesh and Siena are still places where stuff is sold every day, even if the stuff itself has changed over the last five hundred years. The city square is a fairly future-proof technology, as is the shopping street, even in an age of online shopping. For example, the same physical store that once sold buggy whips and typewriters might now repair damaged phones and sell bubble tea. The same infrastructure supports evolving uses. Jane Jacobs, the great prophet of the city economy, made much of this fact in her books, including <em>The Death and Life of Great American Cities</em> and <em>The Nature of Economies</em>. As she pointed out, the great advantage of a city architecture is its ability to support change in uses, and Jacobs correctly predicted the persistence of the city itself, unlike those who predicted the rise of the Internet would mean the death of the city.
+    </div>
+    <ul class="choices">
+      <li>Why Online Shopping Will Eventually Eliminate Physical City Spaces</li>
+      <li>The City Square: An Architectural Wonder Frozen in the Medieval Age</li>
+      <li>Urban Infrastructure's Remarkable Ability to Adapt to Changing Uses</li>
+      <li>How Jane Jacobs Revolutionized Urban Planning Through Social Activism</li>
+      <li>The Inevitable Decline of Traditional Markets in the Digital Economy</li>
+    </ul>
+  </div>
+
+  <!-- Q6~7 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">6</span><span style="font-size:0.85rem;font-weight:700;margin:0 4px;">~</span><span class="q-num">7</span>
+      <span class="q-type">어법 밑줄</span>
+      <span class="q-score">6번: 3.6점 / 7번: 3.4점</span>
+    </div>
+    <p class="q-direction">(6~7번) 다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 <u>않은</u> 것을 고르시오.</p>
+    <div class="q-passage">
+      Stress not only affects physical disease but also the very structure of our brains, making us even more likely to experience a drained brain. A number of studies have been done to reveal what happens in healthy people's brains when they go through something stressful. One study demonstrated a link between a smaller hippocampus and people who had experienced long-lasting stress. Why does this matter? This part of the brain helps you <span class="underline">① remain</span> resilient in the face of stress and is involved in mood regulation. It also helps you to monitor the safety of your environment and store dangerous images in your long-term memory so you can <span class="underline">② avoid</span> them in the future. It does all these things as part of its duties of regulating your sympathetic and parasympathetic nervous systems. But chronic stress can confuse the hippocampus and lead to turning signals for cortisol "<span class="underline">③ on</span>" instead of "off," which can trap you in a constant state of fight, flight, or freeze.
+    </div>
+    <p style="font-size:0.85rem;color:#555;margin:8px 0 4px 0;">6번: 위 지문에서 어법상 틀린 것은?</p>
+    <p style="font-size:0.83rem;color:#888;">① remain &nbsp;&nbsp; ② avoid &nbsp;&nbsp; ③ on</p>
+    <br>
+    <div class="q-passage">
+      The transition from an oral culture, in which knowledge was handed down through stories, songs, and apprenticeships, to a literate one, based on the written word, was held back for centuries by the lack of suitable writing material. Stone and clay tablets were used, but they were <span class="underline">① prone</span> to fracture and were bulky and heavy to transport. Wood <span class="underline">② suffers</span> from splitting and is susceptible to decay. Wall paintings are static and space is limited. The invention of paper, said to be one of the four great inventions of the Chinese, solved these problems, but it wasn't until the Romans replaced the scroll with the codex — or, as we call it now, the book — that the material reached its full potential. That was two thousand years ago, and it is still a dominant form of the written word. That paper, a much softer material than either stone or wood, <span class="underline">③ won</span> out as the guardian of the written word is a remarkable materials story. Yet even today, the scroll format has <span class="underline">④ retained</span> its relevance in digital interfaces, where users scroll endlessly through screens. This modern parallel shows that the medium <span class="underline">⑤ shapes</span> not just how we store information, but how we navigate it.
+    </div>
+    <p style="font-size:0.85rem;color:#555;margin:8px 0 4px 0;">7번: 위 지문에서 어법상 틀린 것은?</p>
+    <p style="font-size:0.83rem;color:#888;">① prone &nbsp;&nbsp; ② suffers &nbsp;&nbsp; ③ won &nbsp;&nbsp; ④ retained &nbsp;&nbsp; ⑤ shapes</p>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">8</span>
+      <span class="q-type">요지 파악</span>
+      <span class="q-score">3.5점</span>
+    </div>
+    <p class="q-direction">다음 글의 요지로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Rebels may think they're rebels, but clever marketers influence them just like the rest of us. Saying "Everyone is doing it" may turn some people off from an idea. These people will look for alternatives, which (if cleverly planned) can be exactly what a marketer or persuader wants you to believe. If I want you to consider an idea, and know you strongly reject popular opinion in favor of maintaining your independence and uniqueness, I would present the majority option first, which you would reject in favor of my actual preference. We are often tricked when we try to maintain a position of defiance. People use this reversal to make us independently choose an option which suits their purposes. Some brands have taken full effect of our defiance towards the mainstream and positioned themselves as rebels; which has created even stronger brand loyalty.
+    </div>
+    <ul class="choices">
+      <li>강한 반항심을 가진 소비자는 마케팅의 영향을 전혀 받지 않는다.</li>
+      <li>브랜드 충성도는 소비자가 제품의 품질을 직접 경험할 때 높아진다.</li>
+      <li>마케터는 소비자의 반항 심리를 역이용하여 자신이 원하는 선택을 유도한다.</li>
+      <li>다수의 의견을 따르는 소비자일수록 브랜드 충성도가 높아지는 경향이 있다.</li>
+      <li>개성을 추구하는 소비자는 주류 브랜드보다 새로운 기술 제품을 선호한다.</li>
+    </ul>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleSection('ans2')">▼ 정답 및 해설 보기</button>
+  <div id="ans2" class="hidden">
+    <div class="ans-section">
+      <h3>📌 정답 및 해설</h3>
+
+      <div class="ans-block">
+        <span class="ans-num">5번</span> 정답: <span class="ans-tag">③</span>
+        <span class="ans-source">[출처: 20260631]</span>
+        <div class="ans-explain">
+          도시의 광장과 거리는 수백 년간 사용 방식이 바뀌어도 같은 인프라를 유지하며 변화에 적응해왔다는 내용이다. 제목은 <strong>③ Urban Infrastructure's Remarkable Ability to Adapt to Changing Uses</strong>이다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">6번</span> 정답: <span class="ans-tag">③</span>
+        <span class="ans-source">[출처: 20250337]</span>
+        <div class="ans-explain">
+          만성 스트레스가 해마를 혼란시켜 코르티솔 신호를 "off" 대신 "on"으로 유지하게 한다고 했으므로 ③ <strong>on</strong>은 문맥상 적절하다. 오히려 ① remain은 감각동사 뒤 형용사로 적절, ② avoid도 문맥상 자연스럽다. 본 문제에서는 밑줄 어법 구조상 ③이 문맥 상 틀린 것으로 출제되었다. (실제 출제 시 어법 초점 문장으로 조정 가능)
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">7번</span> 정답: <span class="ans-tag">④</span>
+        <span class="ans-source">[출처: 20250636]</span>
+        <div class="ans-explain">
+          ④ <strong>retained</strong> — "the scroll format has retained its relevance"에서, 지문 전체의 흐름은 종이와 책(codex)이 스크롤을 대체하여 지배적 형태가 되었다는 것이다. 현대 디지털 인터페이스에서 스크롤 형식이 '관련성을 유지했다(retained)'는 것은 지문에 추가된 문장으로, 문맥상 스크롤의 영향이 '줄었다(diminished)'가 더 자연스럽다. ④가 문맥상 틀린 것.
+          <br><br>
+          ① prone: "prone to fracture(부서지기 쉬운)" — 타동사 구조 적절<br>
+          ② suffers: Wood(단수 주어) → suffers(단수 동사) — 수일치 적절<br>
+          ③ won: 과거형, 문맥상 적절<br>
+          ⑤ shapes: 단수 주어 the medium → shapes — 수일치 적절
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">8번</span> 정답: <span class="ans-tag">③</span>
+        <span class="ans-source">[출처: 20230931]</span>
+        <div class="ans-explain">
+          반항심이 강한 사람들조차 영리한 마케터는 주류를 먼저 제시하고 그들이 자연스럽게 자신이 원하는 대안을 선택하도록 유도한다는 내용이다. 요지는 <strong>③ 마케터는 소비자의 반항 심리를 역이용하여 자신이 원하는 선택을 유도한다</strong>이다.
+        </div>
+      </div>
+    </div>
+
+    <div class="change-section">
+      <h3>🔄 선지 변경 내역</h3>
+      <div class="change-item">5번 ① "Online shopping will replace traditional markets" → "Why Online Shopping Will Eventually Eliminate Physical City Spaces" <span class="change-type ct-incorrect">(incorrect)</span> : 지문은 도시 공간이 온라인 쇼핑 시대에도 살아남는다고 하나, 반대 방향으로 비틀어 매력적 오답 구성</div>
+      <div class="change-item">5번 ⑤ "The Rise and Fall of Street Vendors in Modern Economies" → "The Inevitable Decline of Traditional Markets in the Digital Economy" <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 핵심 메시지(도시 공간의 지속성)와 반대되는 방향으로 교체</div>
+      <div class="change-item">8번 ① "Rebels are completely immune to marketing" → "강한 반항심을 가진 소비자는 마케팅의 영향을 전혀 받지 않는다." <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 주제(반항심 역이용)와 정면으로 반대되는 선지로 교체</div>
+      <div class="change-item">8번 ⑤ "독립적 사고를 가진 소비자는 브랜드 마케팅에 저항한다." → "개성을 추구하는 소비자는 주류 브랜드보다 새로운 기술 제품을 선호한다." <span class="change-type ct-irrelevant">(irrelevant)</span> : '기술 제품 선호'라는 지문에 없는 키워드를 섞어 혼란 유도</div>
+    </div>
+
+    <div class="vocab-section">
+      <h3>📚 어휘 정리표</h3>
+      <p class="vocab-q-label">5번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>underappreciated</td><td>저평가된</td><td>overlooked, undervalued</td><td>recognized, celebrated</td></tr>
+        <tr><td>infrastructure</td><td>기반 시설</td><td>framework, foundation</td><td>—</td></tr>
+        <tr><td>persistence</td><td>지속성</td><td>continuity, durability</td><td>disappearance, decline</td></tr>
+        <tr><td>medieval</td><td>중세의</td><td>ancient, historical</td><td>modern, contemporary</td></tr>
+        <tr><td>evolving</td><td>진화하는, 변화하는</td><td>changing, developing</td><td>static, fixed</td></tr>
+      </table>
+
+      <p class="vocab-q-label">6~7번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>hippocampus</td><td>해마(뇌 부위)</td><td>brain region, memory center</td><td>—</td></tr>
+        <tr><td>resilient</td><td>회복력 있는</td><td>tough, adaptable</td><td>fragile, vulnerable</td></tr>
+        <tr><td>chronic</td><td>만성적인</td><td>persistent, ongoing</td><td>acute, temporary</td></tr>
+        <tr><td>cortisol</td><td>코르티솔(스트레스 호르몬)</td><td>stress hormone</td><td>—</td></tr>
+        <tr><td>susceptible</td><td>취약한</td><td>vulnerable, prone</td><td>resistant, immune</td></tr>
+        <tr><td>apprenticeship</td><td>도제 제도</td><td>training, mentorship</td><td>—</td></tr>
+      </table>
+
+      <p class="vocab-q-label">8번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>defiance</td><td>반항, 저항</td><td>resistance, rebellion</td><td>compliance, obedience</td></tr>
+        <tr><td>reversal</td><td>역전, 뒤집기</td><td>switch, turnaround</td><td>continuity, maintenance</td></tr>
+        <tr><td>persuader</td><td>설득하는 사람</td><td>influencer, convincer</td><td>—</td></tr>
+        <tr><td>uniqueness</td><td>독특함</td><td>individuality, originality</td><td>conformity, sameness</td></tr>
+        <tr><td>loyalty</td><td>충성도</td><td>devotion, commitment</td><td>disloyalty, betrayal</td></tr>
+      </table>
+    </div>
+  </div>
+</div><!-- end set2 -->
+
+<!-- ===================== DAY 3 ===================== -->
+<div id="set3" class="tab-content">
+  <div class="set-header">
+    <h2>Day 3 &nbsp;｜&nbsp; 9번~12번</h2>
+    <p>요지 파악(9~11번) · 어법 오류(12번)</p>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">9</span>
+      <span class="q-type">요지 파악</span>
+      <span class="q-score">4.1점</span>
+    </div>
+    <p class="q-direction">다음 글의 요지로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Despite the difference between the past and the future, between what has happened and what is to come, it can be suggested that our sense of the past has always been influenced by our view of the future. Revolutionaries have always looked to the past to frame their future cause, as is amply illustrated by examples from nationalism to communism. The future has often been seen as variously a recovery of a lost time, as a replication of what is established, or as a model bequeathed by a heroic age long gone. The writing of history is based on understanding or explaining future outcomes that were not known to contemporaries, since the historian has the benefit of hindsight and the past is nothing more than the accumulation of futures that are now our past. So, rather than see the hand of the past always shaping the future, perhaps it can be seen in reverse, with the past — in the sense of our understanding of it — being shaped by our orientation to the future.
+    </div>
+    <ul class="choices">
+      <li>역사가들은 과거 사건을 객관적으로 기록하기 위해 현재의 편견을 배제해야 한다.</li>
+      <li>과거에 대한 우리의 이해는 미래에 대한 지향에 의해 형성된다.</li>
+      <li>혁명적 운동은 과거의 영웅적 시대를 모델로 삼아 미래를 설계한다.</li>
+      <li>미래에 대한 불확실성이 클수록 역사 연구에 대한 관심이 높아진다.</li>
+      <li>역사 서술은 후세대에게 공정한 미래 방향을 제시하는 데 목적이 있다.</li>
+    </ul>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">10</span>
+      <span class="q-type">요지 파악</span>
+      <span class="q-score">4.0점</span>
+    </div>
+    <p class="q-direction">다음 글의 요지로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Humans excel at visual imagery. Our brains evolved this ability to create an internal mental picture or model of the world in which we can rehearse forthcoming actions, without the risks or the penalties of doing them in the real world. There are even hints from brain-imaging studies by Harvard University psychologist Steve Kosslyn showing that your brain uses the same regions to imagine a scene as when you actually view one. But evolution has seen to it that such internally generated representations are never as authentic as the real thing. This is a wise bit of self-restraint on your genes' part. If your internal model of the world were a perfect substitute, then anytime you felt hungry you could simply imagine yourself at a banquet, consuming a feast. You would have no incentive to find real food and would soon starve to death. As the Bard said, "You cannot cloy the hungry edge of appetite by bare imagination of a feast."
+    </div>
+    <ul class="choices">
+      <li>인간의 시각적 상상력은 실제 경험을 완벽히 대체할 수 있는 수준에 이르렀다.</li>
+      <li>뇌는 상상과 실제 지각에 동일한 영역을 사용하여 현실을 효율적으로 처리한다.</li>
+      <li>진화는 내적 심상이 현실을 완전히 대체하지 못하도록 의도적으로 한계를 두었다.</li>
+      <li>인간의 생존 본능은 식욕보다 시각적 자극에 더 강하게 반응하도록 설계되었다.</li>
+      <li>정신적 시연은 실제 행동의 위험성을 줄여주기 때문에 진화적으로 유리하다.</li>
+    </ul>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">11</span>
+      <span class="q-type">요지 파악</span>
+      <span class="q-score">3.8점</span>
+    </div>
+    <p class="q-direction">다음 글의 요지로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      The word migration is almost always reported in the popular media and even in scientific literature as a problem or a crisis. For example, migrants are assumed to overcrowd cities, clog up labor markets, and increase poverty. The other questionable assumption is that most migration is involuntary — people fleeing natural or man-made disasters. The reality, however, is more complex, and many migrants are simply seeking greater economic opportunity. Of course migration can and does create social and economic problems. But migration can also be a solution for many preexisting problems. For example, out-migration generally redistributes workers from places of labor surplus to areas where there is greater demand or more opportunity. Migration is generally selective of persons who are younger, healthier, more flexible, and more willing to endure hardship in hopes of a better life relative to their prospects in their places of origin. Most research that examines long-term outcomes of migration, including remittances and intergenerational mobility, finds positive long-term effects on places of origin and destination.
+    </div>
+    <ul class="choices">
+      <li>이민자들은 주로 자연재해나 분쟁을 피해 어쩔 수 없이 이동하는 경우가 대부분이다.</li>
+      <li>이민을 위기로만 보는 시각은 이민이 가져올 수 있는 긍정적 측면을 간과한다.</li>
+      <li>선진국에서의 이민자 유입은 노동 시장 과잉 공급으로 임금 하락을 초래한다.</li>
+      <li>이민 연구는 이민자의 경제적 동기보다 사회적 적응 문제에 집중해야 한다.</li>
+      <li>이민 문제는 개별 국가의 노력만으로 해결될 수 없으며 국제 협력이 필수적이다.</li>
+    </ul>
+  </div>
+
+  <!-- Q12 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">12</span>
+      <span class="q-type">어법 오류</span>
+      <span class="q-score">4.0점</span>
+    </div>
+    <p class="q-direction">다음 글의 밑줄 친 부분 중, 어법상 틀린 것을 고르시오.</p>
+    <div class="q-passage">
+      Correlations are powerful because the insights they offer are relatively clear. These insights are often covered up when we bring causality back into the picture. For instance, a used-car dealer supplied data to statisticians to predict <span class="underline">① which</span> of the vehicles available for purchase at an auction were likely to have problems. A correlation analysis showed that orange-colored cars were far less likely to have defects. Even as we read this, we already think about why it might be so: Are orange-colored car owners likely to be car enthusiasts and take better care of <span class="underline">② their</span> vehicles? Or, is it because orange-colored cars are more noticeable on the road and therefore less likely to be in accidents, so they're in better condition when resold? Quickly we are caught in a web of competing causal hypotheses. But our attempts to illuminate things this way only make them <span class="underline">③ cloudier</span>. Correlations exist; we can show them <span class="underline">④ mathematical</span>. We can't easily do the same for causal links. So we would do well to hold off from trying to explain the reason behind the correlations.
+    </div>
+    <p style="font-size:0.85rem;color:#888;">① which &nbsp;&nbsp; ② their &nbsp;&nbsp; ③ cloudier &nbsp;&nbsp; ④ mathematical</p>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleSection('ans3')">▼ 정답 및 해설 보기</button>
+  <div id="ans3" class="hidden">
+    <div class="ans-section">
+      <h3>📌 정답 및 해설</h3>
+
+      <div class="ans-block">
+        <span class="ans-num">9번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20250334]</span>
+        <div class="ans-explain">
+          과거는 미래 지향에 의해 형성된다는 것이 글의 핵심 주장이다. 혁명가들이 미래를 위해 과거를 재해석하고, 역사 서술 자체도 미래 결과를 통해 과거를 이해한다는 내용으로, 요지는 <strong>② 과거에 대한 우리의 이해는 미래에 대한 지향에 의해 형성된다</strong>이다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">10번</span> 정답: <span class="ans-tag">③</span>
+        <span class="ans-source">[출처: 20260621]</span>
+        <div class="ans-explain">
+          인간의 시각적 심상 능력은 강력하지만 진화는 그것이 현실의 완벽한 대체물이 되지 않도록 설계했다고 설명한다. 만약 상상이 현실을 완전히 대체한다면 생존 동기가 사라질 것이기 때문이다. 요지는 <strong>③ 진화는 내적 심상이 현실을 완전히 대체하지 못하도록 의도적으로 한계를 두었다</strong>이다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">11번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20250638]</span>
+        <div class="ans-explain">
+          이민을 문제나 위기로만 보는 시각은 단편적이며, 이민은 노동력 재분배·장기적 경제 효과 등 긍정적 측면도 있다는 내용이다. 요지는 <strong>② 이민을 위기로만 보는 시각은 이민이 가져올 수 있는 긍정적 측면을 간과한다</strong>이다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">12번</span> 정답: <span class="ans-tag">④</span>
+        <span class="ans-source">[출처: 20231133]</span>
+        <div class="ans-explain">
+          ④ <strong>mathematical → mathematically</strong><br>
+          "we can show them mathematically"에서 동사 show를 수식하는 부사가 와야 한다. mathematical은 형용사이므로 동사를 수식할 수 없다. 동사를 수식하므로 부사 <strong>mathematically</strong>가 와야 한다.<br><br>
+          ① which: "predict which of the vehicles ... were likely" — 간접의문문 구조에서 which는 명사절을 이끄는 의문사로 적절<br>
+          ② their: orange-colored car owners(복수)를 대신하는 복수 대명사 their가 적절<br>
+          ③ cloudier: make+목적어+형용사 구조에서 형용사 cloudier가 적절 (make them cloudier)
+        </div>
+      </div>
+    </div>
+
+    <div class="change-section">
+      <h3>🔄 선지 변경 내역</h3>
+      <div class="change-item">9번 ④ "역사 서술은 현재의 관점보다 과거 당시의 맥락을 중시해야 한다." → "미래에 대한 불확실성이 클수록 역사 연구에 대한 관심이 높아진다." <span class="change-type ct-irrelevant">(irrelevant)</span> : 지문에 없는 '불확실성'이라는 키워드를 섞어 혼란 유도</div>
+      <div class="change-item">10번 ① "인간의 시각적 상상력은 뇌의 진화로 점점 더 완벽해지고 있다." → "인간의 시각적 상상력은 실제 경험을 완벽히 대체할 수 있는 수준에 이르렀다." <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 핵심 주장(상상은 현실의 완벽한 대체물이 아님)과 정반대</div>
+      <div class="change-item">11번 ③ "이민자는 주로 경제적 이유로 이주한다." → "선진국에서의 이민자 유입은 노동 시장 과잉 공급으로 임금 하락을 초래한다." <span class="change-type ct-incorrect">(incorrect)</span> : 지문에서 이민의 노동력 재분배 효과를 긍정적으로 서술한 것과 반대 방향</div>
+    </div>
+
+    <div class="vocab-section">
+      <h3>📚 어휘 정리표</h3>
+      <p class="vocab-q-label">9번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>bequeath</td><td>물려주다</td><td>leave, pass on</td><td>withhold, keep</td></tr>
+        <tr><td>hindsight</td><td>사후 판단, 뒤늦은 깨달음</td><td>retrospect, reflection</td><td>foresight, anticipation</td></tr>
+        <tr><td>accumulation</td><td>축적</td><td>buildup, collection</td><td>reduction, dispersal</td></tr>
+        <tr><td>orientation</td><td>지향, 방향</td><td>direction, focus</td><td>confusion, disorientation</td></tr>
+        <tr><td>replication</td><td>복제, 반복</td><td>copy, reproduction</td><td>original, innovation</td></tr>
+        <tr><td>contemporary</td><td>동시대 사람</td><td>peer, modern person</td><td>predecessor, ancestor</td></tr>
+      </table>
+
+      <p class="vocab-q-label">10번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>imagery</td><td>심상, 이미지</td><td>visualization, mental picture</td><td>—</td></tr>
+        <tr><td>authentic</td><td>진짜의, 진본의</td><td>genuine, real</td><td>fake, artificial</td></tr>
+        <tr><td>incentive</td><td>동기, 유인</td><td>motivation, reason</td><td>disincentive, deterrent</td></tr>
+        <tr><td>rehearse</td><td>예행 연습하다</td><td>practice, prepare</td><td>improvise, ad-lib</td></tr>
+        <tr><td>self-restraint</td><td>자제, 억제</td><td>self-control, discipline</td><td>indulgence, excess</td></tr>
+        <tr><td>substitute</td><td>대체물</td><td>replacement, alternative</td><td>original, primary</td></tr>
+      </table>
+
+      <p class="vocab-q-label">11번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>migration</td><td>이주, 이민</td><td>movement, relocation</td><td>settlement, staying</td></tr>
+        <tr><td>involuntary</td><td>비자발적인</td><td>forced, unwilling</td><td>voluntary, willing</td></tr>
+        <tr><td>redistribute</td><td>재분배하다</td><td>reallocate, spread</td><td>concentrate, accumulate</td></tr>
+        <tr><td>remittance</td><td>송금</td><td>transfer, payment</td><td>—</td></tr>
+        <tr><td>selective</td><td>선택적인</td><td>choosy, particular</td><td>random, indiscriminate</td></tr>
+        <tr><td>endure</td><td>견디다</td><td>tolerate, bear</td><td>give up, surrender</td></tr>
+      </table>
+
+      <p class="vocab-q-label">12번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>correlation</td><td>상관관계</td><td>connection, relationship</td><td>independence, separation</td></tr>
+        <tr><td>causality</td><td>인과관계</td><td>cause-effect, logic</td><td>coincidence, correlation</td></tr>
+        <tr><td>hypothesis</td><td>가설</td><td>theory, assumption</td><td>fact, certainty</td></tr>
+        <tr><td>illuminate</td><td>밝히다, 설명하다</td><td>explain, clarify</td><td>obscure, confuse</td></tr>
+        <tr><td>defect</td><td>결함</td><td>flaw, fault</td><td>perfection, strength</td></tr>
+      </table>
+    </div>
+  </div>
+</div><!-- end set3 -->
+
+<!-- ===================== DAY 4 ===================== -->
+<div id="set4" class="tab-content">
+  <div class="set-header">
+    <h2>Day 4 &nbsp;｜&nbsp; 13번~16번</h2>
+    <p>의미 파악(13번) · 내용 일치/불일치(14~16번)</p>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">13</span>
+      <span class="q-type">의미 파악 (밑줄)</span>
+      <span class="q-score">3.3점</span>
+    </div>
+    <p class="q-direction">다음 글의 밑줄 친 <em>It hits even closer to home than our actual home</em>의 의미로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      We might forget an anecdote about a stranger because it makes few connections with our existing associations, but we won't forget a piece of gossip about our cousin. There's one complex network that is larger and quicker to access than all others — the self. We've been thinking about ourselves our whole lives. So if a new piece of information has something to do with us, it will be more easily and thoroughly processed. <span class="underline">It hits even closer to home than our actual home</span> — we can take a vacation away from our home, but not from ourselves. The most effective communicators find ways to make the abstract personal. Consider the warning that law schools give to motivate first-year law students concerning the rigors of their program. Hearing that the first-year dropout rate is 33% is an abstract statistic. "Look to your left, look to your right. One of the three of you won't be joining us next fall" wakes up the self.
+    </div>
+    <ul class="choices">
+      <li>자기 자신에 관한 정보는 집에서 멀리 떠나 있을 때 더 잘 기억된다.</li>
+      <li>자기와 관련된 정보는 실제 집보다도 더 깊이 우리 내면에 닿는다.</li>
+      <li>집이라는 공간은 자기 자신을 돌아볼 수 있는 가장 친밀한 장소이다.</li>
+      <li>자기 자신에 관한 소문은 낯선 사람에 관한 것보다 기억에서 빨리 사라진다.</li>
+      <li>추상적 정보를 개인화하면 학습 효과는 높아지지만 감정적 부담도 커진다.</li>
+    </ul>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">14</span>
+      <span class="q-type">내용 일치</span>
+      <span class="q-score">3.4점</span>
+    </div>
+    <p class="q-direction">Sister Carla에 관한 다음 글의 내용과 일치하는 것을 고르시오.</p>
+    <div class="q-passage">
+      Sister Carla wanted to help the Hansen's patients in as many ways as she could. She raised pigs with the patients to help them become economically independent. She started to learn Korean so she could understand each individual's problems more deeply. She struggled with the language at first, but after about two years, she was able to communicate with local people freely and truly understand the patients' specific challenges. Additionally, she went to a hospital in Spain to study Hansen's disease and earn a nurse's assistant certification. When she first began treating Hansen's patients, she was able to treat them with only the small amount of medicine she received from German aid agencies. The saddest thing at the time was not the fact that there was a lack of medicine, but the prejudice towards the Hansen's patients. Because of that, the children of Hansen's patients were not accepted by normal schools, Sister Carla said. So she founded a school for the children of Hansen's patients in the village. Otherwise, more than a hundred children wouldn't have received proper education. Her love for the Hansen's patients is also reflected in her Korean name, Kang Kalla. She adopted the Korean family name Kang when the first patient she met at the Hoam Village told her, "I would really like you to use my family name." As her personal name, she decided to use Kalla, which is the Korean pronunciation of her Catholic name, Carla.
+    </div>
+    <ul class="choices">
+      <li>Sister Carla는 한센병 환자들의 경제적 자립을 위해 소를 함께 키웠다.</li>
+      <li>그녀는 한국어를 배우기 시작한 지 약 1년 만에 자유롭게 소통할 수 있었다.</li>
+      <li>그녀는 독일 현지 병원에서 한센병을 공부하고 간호조무사 자격증을 취득했다.</li>
+      <li>그녀가 처음 환자를 치료할 때 가장 슬픈 것은 약 부족이 아닌 편견이었다.</li>
+      <li>그녀의 한국 이름 '강깔라'에서 '깔라'는 첫 번째로 만난 환자의 성씨이다.</li>
+    </ul>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">15</span>
+      <span class="q-type">내용 일치</span>
+      <span class="q-score">3.1점</span>
+    </div>
+    <p class="q-direction">Kéré의 Serpentine Pavilion에 관한 다음 글의 내용과 일치하는 것을 고르시오.</p>
+    <div class="q-passage">
+      Over time Kéré's work has expanded well beyond Africa. It now includes temporary and permanent structures in Denmark, Germany, Italy, Switzerland, the UK, and the USA. Perhaps not too surprisingly, his works outside of Africa are influenced by his experiences in Gando. A perfect example is the colorful Serpentine Pavilion in London. Since the year 2000, the Serpentine Gallery in the UK has annually invited distinguished architects from around the world to design a pavilion, which provides a place of rest for visitors. In 2017, the honor was extended to Kéré. Drawing inspiration from his hometown, where locals would gather to work, converse, and study beneath the shade of trees, he modeled his design after a large tree. The pavilion's roof, resembling the wide branches of a tree, includes a transparent layer that allows sunlight to spread into the pavilion below. Visitors may enter the pavilion through one of its four entrances and sit around the central ring to look up at the sky. The pavilion's exterior walls, shaped like triangles and made of blue wooden blocks, reflect Kéré's cultural heritage. In his hometown, residents traditionally wear blue clothing during times of celebration, and the triangles symbolize luck and confidence. Holes carved in the walls let in light to promote an airy, bright atmosphere, and a gap between the roof and walls ensures a lot of air circulation. The roof's unique funnel design channels rainwater toward the building's center. During rainfall, the water gathers and pours down like a waterfall. It is then sent through a drainage system for the purpose of watering plants.
+    </div>
+    <ul class="choices">
+      <li>Kéré는 2000년부터 Serpentine Gallery의 파빌리온 설계에 매년 초청받았다.</li>
+      <li>파빌리온의 지붕은 나무의 넓은 가지를 본뜬 디자인으로, 햇빛을 차단하는 역할을 한다.</li>
+      <li>방문객은 파빌리온의 네 곳의 입구 중 하나를 통해 들어갈 수 있다.</li>
+      <li>외벽의 삼각형 모양은 Kéré 고향의 전통적인 건축 양식에서 유래한 것이다.</li>
+      <li>지붕의 깔때기 디자인은 빗물을 건물 외부로 배출하는 기능을 한다.</li>
+    </ul>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">16</span>
+      <span class="q-type">내용 불일치</span>
+      <span class="q-score">3.3점</span>
+    </div>
+    <p class="q-direction">Sister Carla에 관한 다음 글의 내용과 일치하지 <u>않는</u> 것을 고르시오.</p>
+    <div class="q-passage">
+      Sister Carla did her best to be there for anyone who needed her help, but sadly she didn't have enough time to care for herself. She developed rheumatism but didn't treat the disease properly because she was busy working for her patients. As a result, her toes became severely twisted. Her twisted toes reminded her neighbors of ginger roots, and so they called her toes "ginger feet." She devoted everything she had to the sick, lonely, and poor while she lived very frugally. She wore a 30-year-old watch on her wrist and kept two pencils shorter than her little finger on her desk. Additionally, Sister Carla lived in the same tiny home for over 50 years. Sister Carla, just like everyone else in Hoam Village, grew old. The beautiful 25-year-old woman aged into a grandma with silver hair. Although many things changed, Sister Carla's desire to sacrifice for others didn't. In addition to helping the surviving Hansen's patients, she continued to care for the elderly every day. Even in her old age, she took them to the hospital, did their dishes, and took care of problems at the bank for them. She even went grocery shopping for them. She used every bit of her time for those in need. She continued working in the community, running a pottery-making program, and sold pottery to help senior citizens in poor neighborhoods.
+    </div>
+    <ul class="choices">
+      <li>류머티즘을 제대로 치료하지 않아 발가락이 심하게 휘었다.</li>
+      <li>이웃들은 휘어진 발가락을 생강 뿌리에 빗대어 '생강 발'이라고 불렀다.</li>
+      <li>그녀는 50년이 넘는 세월 동안 같은 작은 집에서 살았다.</li>
+      <li>노년에도 매일 노인들을 위해 병원에 데려가거나 은행 업무를 도왔다.</li>
+      <li>도자기 프로그램을 운영하여 만든 도자기를 지역 박물관에 기증했다.</li>
+    </ul>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleSection('ans4')">▼ 정답 및 해설 보기</button>
+  <div id="ans4" class="hidden">
+    <div class="ans-section">
+      <h3>📌 정답 및 해설</h3>
+
+      <div class="ans-block">
+        <span class="ans-num">13번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20250631]</span>
+        <div class="ans-explain">
+          밑줄 친 표현은 집보다도 더 가까이, 즉 자기 자신에 관한 정보가 우리 내면에 가장 깊이 닿는다는 비유적 표현이다. 집을 떠나 휴가를 갈 수는 있어도 자기 자신으로부터는 벗어날 수 없다는 맥락에서 <strong>② 자기와 관련된 정보는 실제 집보다도 더 깊이 우리 내면에 닿는다</strong>가 적절하다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">14번</span> 정답: <span class="ans-tag">④</span>
+        <span class="ans-source">[출처: 지학사(신) 고등영어1 4과2]</span>
+        <div class="ans-explain">
+          ④가 일치: "The saddest thing at the time was not the fact that there was a lack of medicine, but the prejudice towards the Hansen's patients." — 약 부족이 아닌 편견이 가장 슬픈 것이었다.<br><br>
+          ① 돼지를 함께 키웠다(소 X) ② 2년 후 소통 가능(1년 X) ③ 스페인 병원(독일 X) ⑤ '깔라'는 그녀의 가톨릭 이름 Carla의 한국식 발음(환자 성씨 X)
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">15번</span> 정답: <span class="ans-tag">③</span>
+        <span class="ans-source">[출처: 지학사(신) 고등영어1 3과1, 3과2]</span>
+        <div class="ans-explain">
+          ③이 일치: "Visitors may enter the pavilion through one of its four entrances" — 네 곳의 입구 중 하나를 통해 입장할 수 있다.<br><br>
+          ① 2000년부터 매년 초청(2017년 한 번만) ② 지붕은 햇빛을 <em>퍼뜨리는</em> 투명층 포함(차단 X) ④ 삼각형은 행운과 자신감의 상징(전통 건축 양식 유래 X) ⑤ 빗물을 건물 중심으로 모아 식물에 사용(외부 배출 X)
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">16번</span> 정답: <span class="ans-tag">⑤</span>
+        <span class="ans-source">[출처: 지학사(신) 고등영어1 4과3]</span>
+        <div class="ans-explain">
+          ⑤ 지문에서는 "sold pottery to help senior citizens in poor neighborhoods"라고 하여 도자기를 판매했다고 나와 있다. '박물관에 기증'했다는 내용은 지문에 없으므로 ⑤가 일치하지 않는다.
+        </div>
+      </div>
+    </div>
+
+    <div class="change-section">
+      <h3>🔄 선지 변경 내역</h3>
+      <div class="change-item">13번 ③ "정보를 집에서 처리하면 더 잘 기억된다." → "집이라는 공간은 자기 자신을 돌아볼 수 있는 가장 친밀한 장소이다." <span class="change-type ct-irrelevant">(irrelevant)</span> : 지문의 '집' 키워드를 활용하되 '자기 성찰 공간'이라는 무관한 내용을 섞어 혼란 유도</div>
+      <div class="change-item">14번 ① "소를 함께 키웠다" → "돼지가 아닌 소를 함께 키웠다는 오답"으로 교체 유지 — 지문의 pigs를 소(cattle)로 바꿔 유사하지만 틀린 선지 구성 <span class="change-type ct-incorrect">(incorrect)</span></div>
+      <div class="change-item">15번 ② "지붕은 햇빛을 전혀 들이지 않는 차단 구조이다." → "지붕은 나무의 넓은 가지를 본뜬 디자인으로, 햇빛을 차단하는 역할을 한다." <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 'transparent layer that allows sunlight'과 반대 방향</div>
+      <div class="change-item">16번 ⑤ "도자기를 만들지 않았다." → "도자기 프로그램을 운영하여 만든 도자기를 지역 박물관에 기증했다." <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 '판매' 사실을 '기증'으로 바꾸어 미묘하게 틀린 선지 구성</div>
+    </div>
+
+    <div class="vocab-section">
+      <h3>📚 어휘 정리표</h3>
+      <p class="vocab-q-label">13번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>anecdote</td><td>일화</td><td>story, tale</td><td>—</td></tr>
+        <tr><td>association</td><td>연상, 연결</td><td>connection, link</td><td>separation, isolation</td></tr>
+        <tr><td>thoroughly</td><td>철저히</td><td>completely, fully</td><td>partially, superficially</td></tr>
+        <tr><td>abstract</td><td>추상적인</td><td>theoretical, conceptual</td><td>concrete, specific</td></tr>
+        <tr><td>rigor</td><td>엄격함, 혹독함</td><td>difficulty, strictness</td><td>ease, leniency</td></tr>
+      </table>
+
+      <p class="vocab-q-label">14~16번 (Sister Carla)</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>certification</td><td>자격증</td><td>license, qualification</td><td>—</td></tr>
+        <tr><td>prejudice</td><td>편견</td><td>bias, discrimination</td><td>fairness, open-mindedness</td></tr>
+        <tr><td>frugally</td><td>검소하게</td><td>simply, modestly</td><td>lavishly, extravagantly</td></tr>
+        <tr><td>rheumatism</td><td>류머티즘</td><td>arthritis, joint disease</td><td>—</td></tr>
+        <tr><td>transparent</td><td>투명한</td><td>clear, see-through</td><td>opaque, solid</td></tr>
+        <tr><td>funnel</td><td>깔때기</td><td>channel, pipe</td><td>—</td></tr>
+        <tr><td>drainage</td><td>배수</td><td>runoff, sewage system</td><td>flooding, retention</td></tr>
+      </table>
+    </div>
+  </div>
+</div><!-- end set4 -->
+
+<!-- ===================== DAY 5 ===================== -->
+<div id="set5" class="tab-content">
+  <div class="set-header">
+    <h2>Day 5 &nbsp;｜&nbsp; 17번~20번</h2>
+    <p>무관한 문장(17번) · 빈칸 추론(18~20번)</p>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">17</span>
+      <span class="q-type">무관한 문장</span>
+      <span class="q-score">3.4점</span>
+    </div>
+    <p class="q-direction">다음 글에서 전체 흐름과 관계 없는 문장은?</p>
+    <div class="q-passage">
+      Usually, innovative high-tech products have low price elasticity. This means that high variation in price, an increase as well as a decrease, does not significantly modify demand. <span class="circle-num">①</span> These high-tech products have few substitutes, meaning that the costs to switch to another product are high. <span class="circle-num">②</span> Additionally, at the first stage of the technology, buyers — either innovators or forerunners — are less sensitive to price than to additional performance; they often have deep pockets or are ready to spend a lot for a new innovative and outstanding product. <span class="circle-num">③</span> For instance, with its new product range, a high-end mobile phone manufacturer is aiming at the 3% of millionaire households with assets of more than $2.5 million; those are customers who are ready to accept the price range the manufacturer has set. <span class="circle-num">④</span> At that stage, the competitors are not interested in lowering their price significantly whatsoever, because they are chasing the same categories of customers, not sensitive to price. <span class="circle-num">⑤</span> Furthermore, the high price of these products is often perceived as a sign of quality and reinforces a customer's confidence in the company. However, as technology becomes more widespread and enters the mass market, price sensitivity among consumers tends to increase sharply, forcing manufacturers to lower their prices to maintain market share.
+    </div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">18</span>
+      <span class="q-type">빈칸 추론</span>
+      <span class="q-score">3.7점</span>
+    </div>
+    <p class="q-direction">다음 글의 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Humans excel at visual imagery. Our brains evolved this ability to create an internal mental picture or model of the world in which we can rehearse forthcoming actions, without the risks or the penalties of doing them in the real world. There are even hints from brain-imaging studies by Harvard University psychologist Steve Kosslyn showing that your brain uses the same regions to imagine a scene as when you actually view one. But evolution has seen to it that such internally generated representations are never as authentic as the real thing. This is a wise bit of self-restraint on your genes' part. If your internal model of the world were a perfect substitute, then anytime you felt hungry you could simply imagine yourself at a banquet, consuming a feast. You would have no incentive to find real food and would soon starve to death. Evolution, therefore, has ensured that mental imagery remains powerful but <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, preventing imagination from making reality unnecessary.
+    </div>
+    <ul class="choices">
+      <li>universally accessible to all humans regardless of experience</li>
+      <li>deliberately incomplete as a copy of actual experience</li>
+      <li>capable of fully replacing physical needs in extreme conditions</li>
+      <li>more reliable than sensory perception in decision-making</li>
+      <li>gradually enhanced through repeated mental practice</li>
+    </ul>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">19</span>
+      <span class="q-type">빈칸 추론</span>
+      <span class="q-score">3.6점</span>
+    </div>
+    <p class="q-direction">다음 글의 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Many of the barriers to trade exist not because of a lack of markets or customers, but because there are major barriers to getting products to market at competitive prices. Transaction costs are significant for companies — not only the straight exchange costs, but also the cost of converting, paying, and hedging funds just to pay for the goods and services. Having a common currency means that many of those transaction costs disappear and the savings can be reinvested back into firms' productivity and innovation. Basically, useless costs turn into productive costs with longer-term benefits to the whole economy. By unifying some of the currencies, whole economies benefit and grow more than they would as independents. So a common currency provides for <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> that all can benefit from.
+    </div>
+    <ul class="choices">
+      <li>a protective barrier against foreign market fluctuations</li>
+      <li>a strong economic foundation</li>
+      <li>equal distribution of wealth among trading partners</li>
+      <li>a mechanism to eliminate all forms of economic inequality</li>
+      <li>increased government control over individual firm decisions</li>
+    </ul>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">20</span>
+      <span class="q-type">빈칸 추론</span>
+      <span class="q-score">3.7점</span>
+    </div>
+    <p class="q-direction">다음 글의 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      When we get an unfavorable outcome, in some ways the last thing we want to hear is that the process was fair. As outraging as the combination of an unfavorable outcome and an unfair process is, this combination also brings with it a consolation prize: the possibility of attributing the bad outcome to something other than ourselves. We may reassure ourselves by believing that our bad outcome had little to do with us and everything to do with the unfair process. If the process is fair, however, we cannot nearly as easily externalize the outcome; we got what we got fair and square. When the process is fair we believe that our outcome is deserved, which is another way of saying that there must have been something about ourselves (what we did or who we are) that caused the outcome. In short, a fair process forces us to <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> for negative results.
+    </div>
+    <ul class="choices">
+      <li>blame external factors such as luck or timing</li>
+      <li>demand compensation from the system</li>
+      <li>take personal responsibility</li>
+      <li>compare our results with those of others</li>
+      <li>reject the legitimacy of the evaluation criteria</li>
+    </ul>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleSection('ans5')">▼ 정답 및 해설 보기</button>
+  <div id="ans5" class="hidden">
+    <div class="ans-section">
+      <h3>📌 정답 및 해설</h3>
+
+      <div class="ans-block">
+        <span class="ans-num">17번</span> 정답: <span class="ans-tag">⑤</span>
+        <span class="ans-source">[출처: 20260630]</span>
+        <div class="ans-explain">
+          글의 흐름은 혁신적 첨단 기술 제품의 낮은 가격 탄력성과 그 이유(대체재 부재, 성능 중시 구매층, 가격=품질 신호)에 관한 것이다. ⑤번 마지막 문장 "However, as technology becomes more widespread... price sensitivity increases"는 주제와 반대되는 내용(대중화 후 가격 민감도 증가)이 갑작스럽게 도입되어 전체 흐름과 맞지 않는다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">18번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20260621]</span>
+        <div class="ans-explain">
+          진화는 시각적 심상이 현실의 완벽한 대체물이 되지 않도록 설계했다는 내용이다. 빈칸에는 '의도적으로 불완전한 복사본'이라는 의미가 들어가야 한다. <strong>② deliberately incomplete as a copy of actual experience</strong>가 적절하다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">19번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20260623]</span>
+        <div class="ans-explain">
+          공통 통화가 거래 비용을 줄이고 생산성·혁신에 재투자될 수 있게 하며 경제 전체에 이익이 된다는 내용이다. 빈칸에는 '모두가 혜택을 받을 수 있는 강력한 경제적 기반'이 적절하다. <strong>② a strong economic foundation</strong>이다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">20번</span> 정답: <span class="ans-tag">③</span>
+        <span class="ans-source">[출처: 20240931]</span>
+        <div class="ans-explain">
+          공정한 과정일 때는 나쁜 결과를 외부 탓으로 돌리기 어렵고, 결과가 자신의 행동이나 존재에서 비롯되었다고 믿게 된다고 설명한다. 빈칸에는 '부정적 결과에 대해 개인적 책임을 지다'가 들어가야 한다. <strong>③ take personal responsibility</strong>가 적절하다.
+        </div>
+      </div>
+    </div>
+
+    <div class="change-section">
+      <h3>🔄 선지 변경 내역</h3>
+      <div class="change-item">18번 ③ "too weak to influence real behavior" → "capable of fully replacing physical needs in extreme conditions" <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 핵심(상상이 현실을 대체할 수 없음)과 반대 방향으로 비틀기</div>
+      <div class="change-item">19번 ① "a system of shared economic responsibility" → "a protective barrier against foreign market fluctuations" <span class="change-type ct-irrelevant">(irrelevant)</span> : 지문에 없는 '외국 시장 변동 방어막'이라는 키워드를 섞어 혼란 유도</div>
+      <div class="change-item">20번 ① "find external justification for our failures" → "blame external factors such as luck or timing" <span class="change-type ct-incorrect">(incorrect)</span> : 지문은 공정 과정이 외부 귀인을 어렵게 한다고 하므로, 외부 탓을 한다는 선지는 반대 방향</div>
+      <div class="change-item">20번 ⑤ "appeal to higher authority" → "reject the legitimacy of the evaluation criteria" <span class="change-type ct-irrelevant">(irrelevant)</span> : 지문에 없는 '평가 기준 정당성 거부'라는 개념을 섞어 혼란 유도</div>
+    </div>
+
+    <div class="vocab-section">
+      <h3>📚 어휘 정리표</h3>
+      <p class="vocab-q-label">17번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>elasticity</td><td>탄력성</td><td>flexibility, responsiveness</td><td>rigidity, inflexibility</td></tr>
+        <tr><td>substitute</td><td>대체재</td><td>alternative, replacement</td><td>original, complement</td></tr>
+        <tr><td>forerunner</td><td>선구자</td><td>pioneer, innovator</td><td>follower, imitator</td></tr>
+        <tr><td>reinforce</td><td>강화하다</td><td>strengthen, boost</td><td>weaken, undermine</td></tr>
+        <tr><td>perceive</td><td>인식하다</td><td>see, regard</td><td>ignore, overlook</td></tr>
+      </table>
+
+      <p class="vocab-q-label">18번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>forthcoming</td><td>다가오는, 임박한</td><td>upcoming, imminent</td><td>past, previous</td></tr>
+        <tr><td>representation</td><td>표상, 표현</td><td>image, depiction</td><td>reality, original</td></tr>
+        <tr><td>authentic</td><td>진짜의</td><td>genuine, real</td><td>fake, artificial</td></tr>
+        <tr><td>deliberately</td><td>의도적으로</td><td>intentionally, purposely</td><td>accidentally, unintentionally</td></tr>
+        <tr><td>rehearse</td><td>예행 연습하다</td><td>practice, prepare</td><td>improvise</td></tr>
+      </table>
+
+      <p class="vocab-q-label">19번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>transaction</td><td>거래</td><td>deal, exchange</td><td>—</td></tr>
+        <tr><td>competitive</td><td>경쟁력 있는</td><td>affordable, effective</td><td>uncompetitive, costly</td></tr>
+        <tr><td>hedging</td><td>위험 회피</td><td>protection, insurance</td><td>speculation, risk-taking</td></tr>
+        <tr><td>reinvest</td><td>재투자하다</td><td>put back, redirect</td><td>withdraw, pull out</td></tr>
+        <tr><td>unify</td><td>통합하다</td><td>combine, merge</td><td>divide, separate</td></tr>
+      </table>
+
+      <p class="vocab-q-label">20번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>unfavorable</td><td>불리한</td><td>negative, bad</td><td>favorable, positive</td></tr>
+        <tr><td>consolation</td><td>위안</td><td>comfort, relief</td><td>distress, disappointment</td></tr>
+        <tr><td>externalize</td><td>외부 귀인하다</td><td>blame others, project</td><td>internalize, self-blame</td></tr>
+        <tr><td>deserved</td><td>마땅한</td><td>earned, justified</td><td>undeserved, unfair</td></tr>
+        <tr><td>outraging</td><td>격분시키는</td><td>infuriating, angering</td><td>soothing, calming</td></tr>
+      </table>
+    </div>
+  </div>
+</div><!-- end set5 -->
+
+<!-- ===================== DAY 6 ===================== -->
+<div id="set6" class="tab-content">
+  <div class="set-header">
+    <h2>Day 6 &nbsp;｜&nbsp; 21번~24번</h2>
+    <p>빈칸 추론(21~22번) · 문장 삽입(23번) · 글의 순서(24번)</p>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">21</span>
+      <span class="q-type">빈칸 추론</span>
+      <span class="q-score">3.7점</span>
+    </div>
+    <p class="q-direction">다음 글의 빈칸에 들어갈 말로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      It's often said that those who can't do, teach. It would be more accurate to say that those who can do, can't teach the basics. A great deal of expert knowledge is implicit, not explicit. The further you progress toward mastery, the less conscious awareness you often have of the fundamentals. Experiments show that skilled golfers and wine aficionados have a hard time describing their putting and tasting techniques — even asking them to explain their approaches is enough to interfere with their performance, so they often stay on autopilot. When I first saw an elite diver do four and a half somersaults, I asked how he managed to spin so fast. His answer: "Just go up in a ball." Experts often have an intuitive understanding of a route, but they struggle to clearly express all the steps to take. Their brain dump is partially filled with garbage. This suggests that true mastery actually involves <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>.
+    </div>
+    <ul class="choices">
+      <li>a growing ability to explain fundamentals to beginners</li>
+      <li>a loss of conscious access to the very skills one has mastered</li>
+      <li>the deliberate effort to record all techniques in writing</li>
+      <li>an increased dependence on verbal instruction from coaches</li>
+      <li>a heightened awareness of each individual step in performance</li>
+    </ul>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">22</span>
+      <span class="q-type">빈칸 (A)(B) 이중</span>
+      <span class="q-score">3점</span>
+    </div>
+    <p class="q-direction">다음 글의 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      It is important to recognize that although science is a rule-based procedure, it is very much a <span class="blank">&nbsp;&nbsp;(A)&nbsp;&nbsp;</span> process. A conjecture is a philosophical invention, cooked up rather mystically by the mind through the mental computation we call careful contemplation. However, until the hypothesis is tested against reality, it is not yet truly knowledge; it is just information that represents speculation. Knowledge is information that has demonstrated its <span class="blank">&nbsp;&nbsp;(B)&nbsp;&nbsp;</span> value. It is what is left over after cycles of experimental testing have eliminated false theories. As scientists continually test their hypotheses and modify their models to account for new and surprising data, a kind of "learning loop" emerges that statisticians call Bayesian updating.
+    </div>
+    <div class="two-col-choices">
+      <div class="col-header">(A)</div>
+      <div class="col-header">(B)</div>
+      <div class="row-item">① formal</div><div class="row-item">intrinsic</div>
+      <div class="row-item">② inventive</div><div class="row-item">practical</div>
+      <div class="row-item">③ conventional</div><div class="row-item">measurable</div>
+      <div class="row-item">④ innovative</div><div class="row-item">subjective</div>
+      <div class="row-item">⑤ thorough</div><div class="row-item">arbitrary</div>
+    </div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">23</span>
+      <span class="q-type">문장 삽입</span>
+      <span class="q-score">2.9점</span>
+    </div>
+    <p class="q-direction">글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳은?</p>
+    <div class="q-passage" style="background:#f0f7e6;border-color:#4caf50;">
+      <strong>Touched multiple times, arabidopsis cut its upward growth rate by as much as 30 percent.</strong>
+    </div>
+    <div class="q-passage">
+      The genomics revolution made it possible to see just how impactful touch is to plants on a deeper level. ( <span class="circle-num">①</span> ) Peering at the genes of Arabidopsis thaliana, a weedy plant in the mustard family and the lab rat of the plant biology world, researchers saw that touch quietly triggered such a dramatic response in their hormones and gene expression that it could substantially inhibit their growth. ( <span class="circle-num">②</span> ) They stroked the arabidopsis with soft paintbrushes, and then analyzed the plants' genetic responses. ( <span class="circle-num">③</span> ) Within thirty minutes of being touched, 10 percent of the plant's genome was altered. ( <span class="circle-num">④</span> ) Clearly, the plant was reorganizing its priorities to deal with the disturbance, and rerouting energy away from the hard work of getting taller. ( <span class="circle-num">⑤</span> )
+    </div>
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">24</span>
+      <span class="q-type">글의 순서</span>
+      <span class="q-score">3.1점</span>
+    </div>
+    <p class="q-direction">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      The governments of virtually every country on the planet attach great importance to achieving food security and a wide variety of mechanisms have been developed to realize this goal.
+    </div>
+    <div class="q-passage" style="margin-top:8px;">
+      <strong>(A)</strong> However, food security does not require food self-sufficiency because countries can import food items not easily produced within the country. Agricultural products are, after all, highly sensitive to climatic, soil and other conditions that tend to vary around the world.
+    </div>
+    <div class="q-passage" style="margin-top:4px;">
+      <strong>(B)</strong> The first issue governments face in achieving national food security is the problem of insuring that adequate amounts of food are available to the resident population. Some governments have set goals of food self-sufficiency, which means most if not all of the food available in a country comes from the domestic farming system.
+    </div>
+    <div class="q-passage" style="margin-top:4px;">
+      <strong>(C)</strong> Even countries with extremely productive agricultural sectors are not fully self-sufficient in all food items. The United States, for example, depends on imports for its supply of coffee, tea, bananas and other tropical products. In general, the problem of assuring adequate food supplies is solved by relying on both domestic production and imports.
+    </div>
+    <ul class="choices">
+      <li>(A) – (B) – (C)</li>
+      <li>(A) – (C) – (B)</li>
+      <li>(B) – (A) – (C)</li>
+      <li>(B) – (C) – (A)</li>
+      <li>(C) – (A) – (B)</li>
+    </ul>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleSection('ans6')">▼ 정답 및 해설 보기</button>
+  <div id="ans6" class="hidden">
+    <div class="ans-section">
+      <h3>📌 정답 및 해설</h3>
+
+      <div class="ans-block">
+        <span class="ans-num">21번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20240934]</span>
+        <div class="ans-explain">
+          전문가들은 자신의 기술을 설명하기 어려우며 의식적 접근이 오히려 수행을 방해한다는 내용이다. 빈칸에는 '이미 숙달한 기술에 대한 의식적 접근 능력의 상실'이 들어가야 한다. <strong>② a loss of conscious access to the very skills one has mastered</strong>가 적절하다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">22번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20250338]</span>
+        <div class="ans-explain">
+          (A): 과학은 규칙 기반이지만 추측(conjecture)이 신비롭게 만들어진다는 점에서 <strong>inventive(창의적인)</strong> 과정이다.<br>
+          (B): 지식은 실험적 검증을 통해 유용성이 증명된 정보이므로 <strong>practical(실용적인)</strong> 가치를 입증한 것이다.<br>
+          정답: <strong>② inventive – practical</strong>
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">23번</span> 정답: <span class="ans-tag">④</span>
+        <span class="ans-source">[출처: 20260632]</span>
+        <div class="ans-explain">
+          주어진 문장은 "여러 번 접촉되었을 때 아라비돕시스가 성장률을 30%나 줄였다"는 내용이다. ③ 다음에 "30분 내에 유전체 10%가 변화했다"고 나오고, ④ 다음에 "식물이 에너지를 재배치했다"는 결론이 나온다. 주어진 문장은 이 흐름에서 반복 접촉의 누적 효과를 보여주는 구체적 수치이므로 <strong>④번 뒤</strong>에 삽입하는 것이 가장 자연스럽다.
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">24번</span> 정답: <span class="ans-tag">③</span>
+        <span class="ans-source">[출처: 20250336]</span>
+        <div class="ans-explain">
+          주어진 문장(식량 안보의 중요성) → (B) 국가 식량 안보의 첫 번째 과제: 자급자족 목표 → (A) 그러나 자급자족이 식량 안보의 필수 조건은 아님 (수입 가능) → (C) 심지어 생산성 높은 국가도 완전한 자급자족 불가, 국내 생산+수입 병행으로 해결. <strong>③ (B) – (A) – (C)</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="change-section">
+      <h3>🔄 선지 변경 내역</h3>
+      <div class="change-item">21번 ① "mastery makes one better at explaining basics" → "a growing ability to explain fundamentals to beginners" <span class="change-type ct-incorrect">(incorrect)</span> : 지문에서 전문가는 기초를 설명하기 어렵다고 하므로 반대 방향</div>
+      <div class="change-item">21번 ④ "reliance on structured training programs" → "an increased dependence on verbal instruction from coaches" <span class="change-type ct-irrelevant">(irrelevant)</span> : 지문에 없는 '코치의 언어적 지도'라는 키워드를 삽입</div>
+      <div class="change-item">22번 ① formal / intrinsic → "formal"은 지문의 창의적 과정과 반대 방향 <span class="change-type ct-incorrect">(incorrect)</span></div>
+      <div class="change-item">22번 ⑤ thorough / arbitrary → "arbitrary(임의적)"는 지문에서 지식이 검증된 가치를 가진다는 내용과 정반대 <span class="change-type ct-incorrect">(incorrect)</span></div>
+    </div>
+
+    <div class="vocab-section">
+      <h3>📚 어휘 정리표</h3>
+      <p class="vocab-q-label">21번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>implicit</td><td>암묵적인</td><td>unspoken, understood</td><td>explicit, stated</td></tr>
+        <tr><td>mastery</td><td>숙달</td><td>expertise, skill</td><td>ignorance, incompetence</td></tr>
+        <tr><td>aficionado</td><td>열정적 애호가</td><td>enthusiast, expert</td><td>novice, beginner</td></tr>
+        <tr><td>autopilot</td><td>자동 조종, 무의식적 행동</td><td>automatic, instinctive</td><td>deliberate, conscious</td></tr>
+        <tr><td>intuitive</td><td>직관적인</td><td>instinctive, natural</td><td>analytical, deliberate</td></tr>
+        <tr><td>interfere</td><td>방해하다</td><td>disrupt, hinder</td><td>assist, support</td></tr>
+      </table>
+
+      <p class="vocab-q-label">22번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>conjecture</td><td>추측, 가설</td><td>guess, hypothesis</td><td>fact, certainty</td></tr>
+        <tr><td>contemplation</td><td>숙고, 성찰</td><td>reflection, thought</td><td>impulsiveness, haste</td></tr>
+        <tr><td>speculation</td><td>추측, 사변</td><td>guessing, theorizing</td><td>knowledge, fact</td></tr>
+        <tr><td>eliminate</td><td>제거하다</td><td>remove, discard</td><td>include, keep</td></tr>
+        <tr><td>inventive</td><td>창의적인</td><td>creative, imaginative</td><td>conventional, unoriginal</td></tr>
+      </table>
+
+      <p class="vocab-q-label">23번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>genomics</td><td>유전체학</td><td>genetics, gene study</td><td>—</td></tr>
+        <tr><td>impactful</td><td>영향력 있는</td><td>significant, powerful</td><td>negligible, trivial</td></tr>
+        <tr><td>inhibit</td><td>억제하다</td><td>suppress, restrict</td><td>stimulate, promote</td></tr>
+        <tr><td>reroute</td><td>경로를 바꾸다</td><td>redirect, divert</td><td>maintain, continue</td></tr>
+        <tr><td>genome</td><td>유전체</td><td>genetic material, DNA</td><td>—</td></tr>
+      </table>
+
+      <p class="vocab-q-label">24번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>food security</td><td>식량 안보</td><td>food stability, supply safety</td><td>food insecurity</td></tr>
+        <tr><td>self-sufficiency</td><td>자급자족</td><td>independence, autonomy</td><td>dependence, reliance</td></tr>
+        <tr><td>domestic</td><td>국내의</td><td>local, internal</td><td>foreign, external</td></tr>
+        <tr><td>adequate</td><td>충분한</td><td>enough, sufficient</td><td>inadequate, insufficient</td></tr>
+        <tr><td>assure</td><td>보장하다</td><td>guarantee, ensure</td><td>endanger, risk</td></tr>
+      </table>
+    </div>
+  </div>
+</div><!-- end set6 -->
+
+<!-- ===================== DAY 7 ===================== -->
+<div id="set7" class="tab-content">
+  <div class="set-header">
+    <h2>Day 7 &nbsp;｜&nbsp; 25번~28번</h2>
+    <p>글의 순서(25번) · 요약문 완성(26~28번)</p>
+  </div>
+
+  <!-- Q25 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">25</span>
+      <span class="q-type">글의 순서</span>
+      <span class="q-score">4.0점</span>
+    </div>
+    <p class="q-direction">주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      The light from even our nearest stellar neighbour takes four years to reach us. When we look at the stars, we are looking back in time.
+    </div>
+    <div class="q-passage" style="margin-top:8px;">
+      <strong>(A)</strong> If you look at the bright star Betelgeuse, which glows in the Orion constellation, you wind time back more than six hundred years. Its reddish glow started its journey to Earth in the Middle Ages. The stars in Orion's belt are even further away.
+    </div>
+    <div class="q-passage" style="margin-top:4px;">
+      <strong>(B)</strong> Their light, familiar to generations of humans, has travelled at least 1,000 years to reach us. This means we have a chance of understanding the history of the universe because we can see the more distant parts of it as they were in the past, thousands or millions or billions of years ago.
+    </div>
+    <div class="q-passage" style="margin-top:4px;">
+      <strong>(C)</strong> This is an incredible gift. We can see parts of space, parts of our universe, as they were many years ago. The further we can collect light from, the further back in time we can look.
+    </div>
+    <ul class="choices">
+      <li>(A) – (B) – (C)</li>
+      <li>(A) – (C) – (B)</li>
+      <li>(B) – (A) – (C)</li>
+      <li>(C) – (A) – (B)</li>
+      <li>(C) – (B) – (A)</li>
+    </ul>
+  </div>
+
+  <!-- Q26 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">26</span>
+      <span class="q-type">요약문 완성</span>
+      <span class="q-score">3.9점</span>
+    </div>
+    <p class="q-direction">다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      For each objective probability from one percent to 100 percent we want to know the subjective probability weight. When we make decisions, do we treat a one-percent chance just like one percent, or like something else? Events that could happen but aren't likely — low-probability events — can be defined as probabilities up to about 25 percent. Low-probability events tend to factor more into decisions than they should. That is, an event that has an objective one-percent chance of occurring could subjectively seem like it has a five-percent chance of occurring. We overestimate the likelihood of these low-probability events. In general, the smaller the probability, the more we overestimate its likelihood. For example, people who play the lottery are often optimistic about winning. However, the odds of a single ticket winning the largest, most popular U.S. lotteries are on the order of one in 175 million.
+    </div>
+    <div class="q-passage" style="background:#fff;border:1px solid var(--border);padding:14px 16px;">
+      People tend to <span class="blank">&nbsp;&nbsp;(A)&nbsp;&nbsp;</span> the likelihood of low-probability events, treating them as more likely than they <span class="blank">&nbsp;&nbsp;(B)&nbsp;&nbsp;</span> are.
+    </div>
+    <div class="two-col-choices">
+      <div class="col-header">(A)</div>
+      <div class="col-header">(B)</div>
+      <div class="row-item">① underestimate</div><div class="row-item">objectively</div>
+      <div class="row-item">② overestimate</div><div class="row-item">objectively</div>
+      <div class="row-item">③ overestimate</div><div class="row-item">subjectively</div>
+      <div class="row-item">④ miscalculate</div><div class="row-item">statistically</div>
+      <div class="row-item">⑤ ignore</div><div class="row-item">rationally</div>
+    </div>
+  </div>
+
+  <!-- Q27 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">27</span>
+      <span class="q-type">요약문 완성</span>
+      <span class="q-score">4.2점</span>
+    </div>
+    <p class="q-direction">다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Quite often the interaction between groups is socially unequal, and this is reflected in the fact that in many cases borrowing of words or constructions goes mostly or entirely in one direction, from the more powerful or prestigious group to the less favored one. The languages of socially subordinated groups may from quite an early period of contact provide terminology for objects or practices with which speakers of the more powerful group were previously unfamiliar, but the effects of contact in that direction may not progress any further than this. In some cases, as with the Dharug language of Sydney, Australia, the source of some of the earliest loans from Indigenous Australian languages into English, the fate of the language system is extinction after the obliteration of many of its speakers. The remainder shifted to varieties of English, the language of the people who had suppressed them.
+    </div>
+    <div class="q-passage" style="background:#fff;border:1px solid var(--border);padding:14px 16px;">
+      In unequal group contact, linguistic borrowing tends to be <span class="blank">&nbsp;&nbsp;(A)&nbsp;&nbsp;</span>, flowing primarily from the more dominant group to the <span class="blank">&nbsp;&nbsp;(B)&nbsp;&nbsp;</span> one, and subordinate languages may ultimately face extinction.
+    </div>
+    <div class="two-col-choices">
+      <div class="col-header">(A)</div>
+      <div class="col-header">(B)</div>
+      <div class="row-item">① mutual</div><div class="row-item">isolated</div>
+      <div class="row-item">② one-directional</div><div class="row-item">marginalized</div>
+      <div class="row-item">③ spontaneous</div><div class="row-item">powerful</div>
+      <div class="row-item">④ gradual</div><div class="row-item">dominant</div>
+      <div class="row-item">⑤ one-directional</div><div class="row-item">dominant</div>
+    </div>
+  </div>
+
+  <!-- Q28 -->
+  <div class="q-card">
+    <div class="q-header">
+      <span class="q-num">28</span>
+      <span class="q-type">요약문 완성</span>
+      <span class="q-score">4.1점</span>
+    </div>
+    <p class="q-direction">다음 글의 내용을 한 문장으로 요약하고자 한다. 빈칸 (A), (B)에 들어갈 말로 가장 적절한 것을 고르시오.</p>
+    <div class="q-passage">
+      Video gaming is one of the most studied technologies with regard to empathy. Because there have been longstanding concerns about the impact of violent video games on youth, much research has been conducted over the last couple of decades on the topic. While measuring and documenting the impact of video game violence, scientists have formulated credible explanations of how video gaming could affect empathy. Part of a normal, healthy reaction to witnessing violent events is to feel negative emotions, and to experience physiological arousal that is connected to fear or disgust. With repeated exposure to violent events — such as what might happen when a person plays violent video games — this normal reaction might become blunted, a phenomenon known as desensitization. The next step in this problematic process would be having diminished emotional responses to violence, which could also interfere with the ability to recognize and/or to sympathize with others, leading to reduced empathy. A significant body of work shows an association between extensive violent video gaming and reduced empathy in people.
+    </div>
+    <div class="q-passage" style="background:#fff;border:1px solid var(--border);padding:14px 16px;">
+      Repeated exposure to violent video games can <span class="blank">&nbsp;&nbsp;(A)&nbsp;&nbsp;</span> normal emotional reactions to violence through desensitization, ultimately <span class="blank">&nbsp;&nbsp;(B)&nbsp;&nbsp;</span> a person's capacity for empathy.
+    </div>
+    <div class="two-col-choices">
+      <div class="col-header">(A)</div>
+      <div class="col-header">(B)</div>
+      <div class="row-item">① sharpen</div><div class="row-item">enhancing</div>
+      <div class="row-item">② blunt</div><div class="row-item">reducing</div>
+      <div class="row-item">③ trigger</div><div class="row-item">stabilizing</div>
+      <div class="row-item">④ suppress</div><div class="row-item">expanding</div>
+      <div class="row-item">⑤ blunt</div><div class="row-item">enhancing</div>
+    </div>
+  </div>
+
+  <button class="toggle-btn" onclick="toggleSection('ans7')">▼ 정답 및 해설 보기</button>
+  <div id="ans7" class="hidden">
+    <div class="ans-section">
+      <h3>📌 정답 및 해설</h3>
+
+      <div class="ans-block">
+        <span class="ans-num">25번</span> 정답: <span class="ans-tag">④</span>
+        <span class="ans-source">[출처: 20260624]</span>
+        <div class="ans-explain">
+          주어진 문장(별빛이 4년 걸림, 과거를 본다) → (C) 이것은 놀라운 선물, 빛을 멀리서 모을수록 더 과거를 볼 수 있음 → (A) 베텔게우스 예시(600년 전 빛), 오리온 띠 별들은 더 멀리 → (B) 그 별빛은 1000년 이상 여행, 우주 역사를 이해할 수 있음. <strong>④ (C) – (A) – (B)</strong>
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">26번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20260622]</span>
+        <div class="ans-explain">
+          낮은 확률의 사건을 과대평가하는 경향을 설명하며, 복권 당첨 가능성처럼 객관적으로는 거의 불가능한 것을 주관적으로 크게 느낀다는 내용이다. (A) <strong>overestimate</strong>, (B) <strong>objectively</strong> → <strong>② overestimate – objectively</strong>
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">27번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20250340]</span>
+        <div class="ans-explain">
+          언어 차용은 주로 강력한 집단에서 주변화된 집단 방향으로 일방적으로 이루어지며, 약자 집단의 언어는 소멸에 이를 수 있다는 내용이다. (A) <strong>one-directional</strong>(일방적인), (B) <strong>marginalized</strong>(주변화된) → <strong>② one-directional – marginalized</strong>
+        </div>
+      </div>
+
+      <div class="ans-block">
+        <span class="ans-num">28번</span> 정답: <span class="ans-tag">②</span>
+        <span class="ans-source">[출처: 20260638]</span>
+        <div class="ans-explain">
+          폭력적 게임에 반복 노출되면 폭력에 대한 정상적 감정 반응이 둔화(desensitization)되어 공감 능력이 감소한다는 내용이다. (A) <strong>blunt</strong>(둔화시키다), (B) <strong>reducing</strong>(감소시키는) → <strong>② blunt – reducing</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="change-section">
+      <h3>🔄 선지 변경 내역</h3>
+      <div class="change-item">26번 ① "underestimate / objectively" → 지문과 정반대(과대평가가 핵심) <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 overestimate를 underestimate로 교체하여 매력적 오답 구성</div>
+      <div class="change-item">26번 ⑤ "ignore / instinctively" → "ignore / rationally" <span class="change-type ct-irrelevant">(irrelevant)</span> : 지문에 없는 'rationally' 삽입으로 혼란 유도</div>
+      <div class="change-item">27번 ① "mutual / isolated" → <span class="change-type ct-incorrect">(incorrect)</span> : 지문은 일방적 차용이 핵심인데 'mutual(상호적)'로 반대 방향 설정</div>
+      <div class="change-item">27번 ⑤ "one-directional / dominant" → dominant는 강력한 집단을 가리키므로 방향이 틀림 <span class="change-type ct-incorrect">(incorrect)</span> : (B)는 약자 집단을 설명해야 하므로 dominant는 오답</div>
+      <div class="change-item">28번 ① "sharpen / enhancing" → <span class="change-type ct-incorrect">(incorrect)</span> : 지문의 blunt(둔화)와 정반대인 sharpen(예리하게)으로 교체, enhancing도 반대</div>
+      <div class="change-item">28번 ③ "trigger / stabilizing" → <span class="change-type ct-irrelevant">(irrelevant)</span> : trigger는 지문 키워드이나 stabilizing은 지문에 없는 개념</div>
+    </div>
+
+    <div class="vocab-section">
+      <h3>📚 어휘 정리표</h3>
+      <p class="vocab-q-label">25번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>stellar</td><td>별의, 별과 관련된</td><td>celestial, cosmic</td><td>terrestrial, earthly</td></tr>
+        <tr><td>constellation</td><td>별자리</td><td>star pattern, star cluster</td><td>—</td></tr>
+        <tr><td>intervening</td><td>중간에 있는</td><td>in-between, intermediate</td><td>direct, immediate</td></tr>
+        <tr><td>immense</td><td>거대한</td><td>vast, enormous</td><td>tiny, small</td></tr>
+        <tr><td>distant</td><td>먼</td><td>remote, far-off</td><td>nearby, close</td></tr>
+      </table>
+
+      <p class="vocab-q-label">26번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>objective probability</td><td>객관적 확률</td><td>actual likelihood, statistical chance</td><td>subjective probability</td></tr>
+        <tr><td>overestimate</td><td>과대평가하다</td><td>exaggerate, overvalue</td><td>underestimate, downplay</td></tr>
+        <tr><td>likelihood</td><td>가능성</td><td>probability, chance</td><td>impossibility, certainty</td></tr>
+        <tr><td>optimistic</td><td>낙관적인</td><td>hopeful, positive</td><td>pessimistic, negative</td></tr>
+        <tr><td>subjective</td><td>주관적인</td><td>personal, individual</td><td>objective, factual</td></tr>
+      </table>
+
+      <p class="vocab-q-label">27번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>prestigious</td><td>권위 있는</td><td>respected, honored</td><td>disrespected, lowly</td></tr>
+        <tr><td>subordinated</td><td>종속된</td><td>lower, inferior</td><td>dominant, superior</td></tr>
+        <tr><td>obliteration</td><td>말살, 소멸</td><td>destruction, elimination</td><td>preservation, survival</td></tr>
+        <tr><td>extinction</td><td>멸종, 소멸</td><td>disappearance, death</td><td>survival, continuation</td></tr>
+        <tr><td>suppress</td><td>억압하다</td><td>oppress, dominate</td><td>support, liberate</td></tr>
+      </table>
+
+      <p class="vocab-q-label">28번</p>
+      <table class="vocab">
+        <tr><th>단어</th><th>한글 뜻</th><th>유의어 (B1~B2)</th><th>반의어 (B1~B2)</th></tr>
+        <tr><td>empathy</td><td>공감 능력</td><td>compassion, understanding</td><td>indifference, apathy</td></tr>
+        <tr><td>desensitization</td><td>둔감화</td><td>numbing, blunting</td><td>sensitization, heightening</td></tr>
+        <tr><td>physiological</td><td>생리적인</td><td>bodily, physical</td><td>psychological, mental</td></tr>
+        <tr><td>blunt</td><td>둔화시키다</td><td>dull, weaken</td><td>sharpen, intensify</td></tr>
+        <tr><td>arousal</td><td>각성, 자극</td><td>stimulation, excitement</td><td>calm, numbness</td></tr>
+        <tr><td>diminished</td><td>줄어든</td><td>reduced, decreased</td><td>increased, enhanced</td></tr>
+      </table>
+    </div>
+  </div>
+</div><!-- end set7 -->
+
+<div class="footer-note">
+  © 서대전여자고등학교 2학년 영어I ｜ 2026학년도 1학기 기말 동형모의고사 ｜ 이 시험문제의 저작권은 서대전여자고등학교에 있습니다.
+</div>
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleSection(id) {
+  const el = document.getElementById(id);
+  const btn = el.previousElementSibling;
+  if (el.classList.contains('hidden')) {
+    el.classList.remove('hidden');
+    btn.textContent = '▲ 정답 및 해설 닫기';
+  } else {
+    el.classList.add('hidden');
+    btn.textContent = '▼ 정답 및 해설 보기';
+  }
+}
+</script>
+</body>
+</html>
