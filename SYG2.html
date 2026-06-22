@@ -107,6 +107,28 @@
   .toggle-btn:hover { background: var(--primary); }
   .hidden { display: none; }
 
+  /* 채점 기능 */
+  .choices li.selected { background: #dbeafe; }
+  .choices li.correct { background: #dcfce7 !important; color: #166534; font-weight: 700; }
+  .choices li.correct::after { content: ' ✅'; }
+  .choices li.wrong { background: #fee2e2 !important; color: #991b1b; }
+  .choices li.wrong::after { content: ' ❌'; }
+  .choices li.show-correct { background: #dcfce7 !important; color: #166534; font-weight: 700; }
+  .choices li.show-correct::after { content: ' ← 정답'; font-size: 0.8rem; }
+  .choices.answered li { cursor: default; pointer-events: none; }
+
+  .submit-bar { display: flex; align-items: center; gap: 12px; margin: 12px 0 4px; flex-wrap: wrap; }
+  .submit-btn { background: #1a3a5c; color: #fff; border: none; border-radius: 6px; padding: 8px 20px; cursor: pointer; font-size: 0.88rem; font-weight: 700; transition: background 0.2s; }
+  .submit-btn:hover { background: #2e6da4; }
+  .submit-btn:disabled { background: #aaa; cursor: default; }
+  .reset-btn { background: #fff; color: #666; border: 1px solid #ccc; border-radius: 6px; padding: 7px 14px; cursor: pointer; font-size: 0.82rem; transition: all 0.2s; }
+  .reset-btn:hover { border-color: #999; color: #333; }
+
+  .score-board { background: linear-gradient(135deg, #1a3a5c, #2e6da4); color: #fff; border-radius: 10px; padding: 18px 24px; margin: 12px 0 20px; text-align: center; }
+  .score-board .score-main { font-size: 2rem; font-weight: 900; letter-spacing: 1px; }
+  .score-board .score-sub { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+  .score-board .score-grade { font-size: 1.1rem; font-weight: 700; margin-top: 8px; }
+
   /* FOOTER NOTE */
   .footer-note { text-align: center; color: #888; font-size: 0.78rem; padding: 16px; }
 
@@ -153,12 +175,12 @@
     <div class="q-passage">
       Turtle hatchlings have, it seems, evolved to crawl toward the light. For millions of years this was a highly rational and effective strategy because the light on a dark beach represented the reflection of the moon and stars on the water's surface. Following the lights led baby turtles back home to the sea. The problems started when humans began building beachfront homes and sparkling hotels on the other side of the beach. Now after hatching, turtles heading for the brightest nearby lights were being guided straight into traffic. Are self-destructive sea turtles naturally irrational? Yes, in the modern world. But there's a deeper truth. Turtles are basing their decisions on simple cues that were perfectly rational for their ancestors; these days, however, their evolved decision-making mechanisms are being blinded by modern lights.
     </div>
-    <ul class="choices">
-      <li>the importance of protecting sea turtle habitats from human development</li>
-      <li>why evolved instincts can become maladaptive in changed environments</li>
-      <li>how artificial lighting has permanently altered coastal ecosystems worldwide</li>
-      <li>the role of natural selection in producing error-free animal behavior</li>
-      <li>strategies turtles use to navigate back to the ocean after hatching</li>
+    <ul class="choices" id="q1" data-answer="2">
+      <li onclick="selectChoice(this)">the importance of protecting sea turtle habitats from human development</li>
+      <li onclick="selectChoice(this)">why evolved instincts can become maladaptive in changed environments</li>
+      <li onclick="selectChoice(this)">how artificial lighting has permanently altered coastal ecosystems worldwide</li>
+      <li onclick="selectChoice(this)">the role of natural selection in producing error-free animal behavior</li>
+      <li onclick="selectChoice(this)">strategies turtles use to navigate back to the ocean after hatching</li>
     </ul>
   </div>
 
@@ -173,12 +195,12 @@
     <div class="q-passage">
       When we realize we've said something in error and we pause to go back to correct it, we stop gesturing a couple of hundred milliseconds before we stop speaking. Such sequences suggest the startling notion that our hands "know" what we're going to say before our conscious minds do, and in fact this is often the case. Gesture can mentally prime a word so that the right term comes to our lips. When people are prevented from gesturing, they talk less fluently; their speech becomes halting because their hands are no longer able to supply them with the next word, and the next. Not being able to gesture has other deleterious effects: without gesture to help our mental processes along, we remember less useful information, we solve problems less well, and we are less able to explain our thinking. Far from tagging along as speech's clumsy companion, gesture represents the leading edge of our thought.
     </div>
-    <ul class="choices">
-      <li>differences in gesturing styles across cultural backgrounds</li>
-      <li>the central role of gesture in shaping language and thought</li>
-      <li>why eliminating gesture can improve public speaking performance</li>
-      <li>how the brain processes verbal and nonverbal signals simultaneously</li>
-      <li>the evolutionary origin of hand movements in early human communication</li>
+    <ul class="choices" id="q2" data-answer="2">
+      <li onclick="selectChoice(this)">differences in gesturing styles across cultural backgrounds</li>
+      <li onclick="selectChoice(this)">the central role of gesture in shaping language and thought</li>
+      <li onclick="selectChoice(this)">why eliminating gesture can improve public speaking performance</li>
+      <li onclick="selectChoice(this)">how the brain processes verbal and nonverbal signals simultaneously</li>
+      <li onclick="selectChoice(this)">the evolutionary origin of hand movements in early human communication</li>
     </ul>
   </div>
 
@@ -193,12 +215,12 @@
     <div class="q-passage">
       Sensory organs are the only channels of communication between the brain and the outside world. Simply put, the brain is not designed to sense on its own. For instance, an exposed brain would neither sense light shining on it nor feel something touching it. In fact, patients are often kept awake during brain surgery, which can help a surgeon isolate specific regions of the brain. The ancient Greek philosopher Aristotle recognized this characteristic of the brain over 2,000 years ago when he said, "Nothing is in the mind that does not pass through the senses." This concept can be seen clearly when volunteers are blind-folded and placed in the warm water of a sensory deprivation tank. They soon experience visual, auditory, and tactile hallucinations, as well as incoherent thought patterns. From these experiments and others, it is apparent that we need constant input from our senses to carry out functions that give us personality and intellect.
     </div>
-    <ul class="choices">
-      <li>the brain's ability to generate sensory experiences independently</li>
-      <li>the role of sensory input in sustaining cognitive and intellectual functions</li>
-      <li>how sensory deprivation experiments improve surgical procedures</li>
-      <li>the development of sensory processing abilities from childhood to adulthood</li>
-      <li>ancient philosophical theories about the relationship between mind and body</li>
+    <ul class="choices" id="q3" data-answer="2">
+      <li onclick="selectChoice(this)">the brain's ability to generate sensory experiences independently</li>
+      <li onclick="selectChoice(this)">the role of sensory input in sustaining cognitive and intellectual functions</li>
+      <li onclick="selectChoice(this)">how sensory deprivation experiments improve surgical procedures</li>
+      <li onclick="selectChoice(this)">the development of sensory processing abilities from childhood to adulthood</li>
+      <li onclick="selectChoice(this)">ancient philosophical theories about the relationship between mind and body</li>
     </ul>
   </div>
 
@@ -213,16 +235,22 @@
     <div class="q-passage">
       The big problem with money created by the government is that those who run the government always face the temptation to create more money and spend it. Whether among ancient kings or modern politicians, this has happened again and again over the centuries, leading to inflation and the many economic and social problems that follow from inflation. For this reason, many countries have preferred using gold, silver, or some other material that is inherently limited in supply, as money. It is a way of depriving governments of the power to expand the money supply to inflationary levels. Gold has long been considered ideal for this purpose, since the supply of gold in the world usually cannot be increased rapidly. When paper money is convertible into gold whenever the individual chooses to do so, then the money is said to be backed up by gold. This expression is misleading only if we imagine that the value of the gold is somehow transferred to the paper money, when in fact the real point is that the gold simply limits the amount of paper money that can be issued.
     </div>
-    <ul class="choices">
-      <li>Gold's Economic Dominance: Why Precious Metals Replace All Currencies</li>
-      <li>Inflation Without Limits: The Collapse of Modern Monetary Systems</li>
-      <li>Gold as a Brake on Government Money Creation and Inflation</li>
-      <li>Why Governments Should Print More Money to Stimulate Growth</li>
-      <li>The Hidden Transfer of Value Between Gold and Paper Money</li>
+    <ul class="choices" id="q4" data-answer="3">
+      <li onclick="selectChoice(this)">Gold's Economic Dominance: Why Precious Metals Replace All Currencies</li>
+      <li onclick="selectChoice(this)">Inflation Without Limits: The Collapse of Modern Monetary Systems</li>
+      <li onclick="selectChoice(this)">Gold as a Brake on Government Money Creation and Inflation</li>
+      <li onclick="selectChoice(this)">Why Governments Should Print More Money to Stimulate Growth</li>
+      <li onclick="selectChoice(this)">The Hidden Transfer of Value Between Gold and Paper Money</li>
     </ul>
   </div>
 
   <!-- ANSWER TOGGLE -->
+  <div class="submit-bar">
+    <button class="submit-btn" onclick="submitSet('set1', [1,2,3,4])">📝 제출하고 채점하기</button>
+    <button class="reset-btn" onclick="resetSet('set1', [1,2,3,4])">↺ 다시 풀기</button>
+  </div>
+  <div id="score-set1" class="score-board hidden"></div>
+
   <button class="toggle-btn" onclick="toggleSection('ans1')">▼ 정답 및 해설 보기</button>
   <div id="ans1" class="hidden">
     <div class="ans-section">
@@ -336,12 +364,12 @@
     <div class="q-passage">
       One easily underappreciated feature of a city street or square is its future-proof nature. The ancient medieval squares in places like Marrakesh and Siena are still places where stuff is sold every day, even if the stuff itself has changed over the last five hundred years. The city square is a fairly future-proof technology, as is the shopping street, even in an age of online shopping. For example, the same physical store that once sold buggy whips and typewriters might now repair damaged phones and sell bubble tea. The same infrastructure supports evolving uses. Jane Jacobs, the great prophet of the city economy, made much of this fact in her books, including <em>The Death and Life of Great American Cities</em> and <em>The Nature of Economies</em>. As she pointed out, the great advantage of a city architecture is its ability to support change in uses, and Jacobs correctly predicted the persistence of the city itself, unlike those who predicted the rise of the Internet would mean the death of the city.
     </div>
-    <ul class="choices">
-      <li>Why Online Shopping Will Eventually Eliminate Physical City Spaces</li>
-      <li>The City Square: An Architectural Wonder Frozen in the Medieval Age</li>
-      <li>Urban Infrastructure's Remarkable Ability to Adapt to Changing Uses</li>
-      <li>How Jane Jacobs Revolutionized Urban Planning Through Social Activism</li>
-      <li>The Inevitable Decline of Traditional Markets in the Digital Economy</li>
+    <ul class="choices" id="q5" data-answer="3">
+      <li onclick="selectChoice(this)">Why Online Shopping Will Eventually Eliminate Physical City Spaces</li>
+      <li onclick="selectChoice(this)">The City Square: An Architectural Wonder Frozen in the Medieval Age</li>
+      <li onclick="selectChoice(this)">Urban Infrastructure's Remarkable Ability to Adapt to Changing Uses</li>
+      <li onclick="selectChoice(this)">How Jane Jacobs Revolutionized Urban Planning Through Social Activism</li>
+      <li onclick="selectChoice(this)">The Inevitable Decline of Traditional Markets in the Digital Economy</li>
     </ul>
   </div>
 
@@ -377,14 +405,20 @@
     <div class="q-passage">
       Rebels may think they're rebels, but clever marketers influence them just like the rest of us. Saying "Everyone is doing it" may turn some people off from an idea. These people will look for alternatives, which (if cleverly planned) can be exactly what a marketer or persuader wants you to believe. If I want you to consider an idea, and know you strongly reject popular opinion in favor of maintaining your independence and uniqueness, I would present the majority option first, which you would reject in favor of my actual preference. We are often tricked when we try to maintain a position of defiance. People use this reversal to make us independently choose an option which suits their purposes. Some brands have taken full effect of our defiance towards the mainstream and positioned themselves as rebels; which has created even stronger brand loyalty.
     </div>
-    <ul class="choices">
-      <li>강한 반항심을 가진 소비자는 마케팅의 영향을 전혀 받지 않는다.</li>
-      <li>브랜드 충성도는 소비자가 제품의 품질을 직접 경험할 때 높아진다.</li>
-      <li>마케터는 소비자의 반항 심리를 역이용하여 자신이 원하는 선택을 유도한다.</li>
-      <li>다수의 의견을 따르는 소비자일수록 브랜드 충성도가 높아지는 경향이 있다.</li>
-      <li>개성을 추구하는 소비자는 주류 브랜드보다 새로운 기술 제품을 선호한다.</li>
+    <ul class="choices" id="q6" data-answer="1">
+      <li onclick="selectChoice(this)">강한 반항심을 가진 소비자는 마케팅의 영향을 전혀 받지 않는다.</li>
+      <li onclick="selectChoice(this)">브랜드 충성도는 소비자가 제품의 품질을 직접 경험할 때 높아진다.</li>
+      <li onclick="selectChoice(this)">마케터는 소비자의 반항 심리를 역이용하여 자신이 원하는 선택을 유도한다.</li>
+      <li onclick="selectChoice(this)">다수의 의견을 따르는 소비자일수록 브랜드 충성도가 높아지는 경향이 있다.</li>
+      <li onclick="selectChoice(this)">개성을 추구하는 소비자는 주류 브랜드보다 새로운 기술 제품을 선호한다.</li>
     </ul>
   </div>
+
+  <div class="submit-bar">
+    <button class="submit-btn" onclick="submitSet('set2', [5,6,7,8])">📝 제출하고 채점하기</button>
+    <button class="reset-btn" onclick="resetSet('set2', [5,6,7,8])">↺ 다시 풀기</button>
+  </div>
+  <div id="score-set2" class="score-board hidden"></div>
 
   <button class="toggle-btn" onclick="toggleSection('ans2')">▼ 정답 및 해설 보기</button>
   <div id="ans2" class="hidden">
@@ -491,12 +525,12 @@
     <div class="q-passage">
       Despite the difference between the past and the future, between what has happened and what is to come, it can be suggested that our sense of the past has always been influenced by our view of the future. Revolutionaries have always looked to the past to frame their future cause, as is amply illustrated by examples from nationalism to communism. The future has often been seen as variously a recovery of a lost time, as a replication of what is established, or as a model bequeathed by a heroic age long gone. The writing of history is based on understanding or explaining future outcomes that were not known to contemporaries, since the historian has the benefit of hindsight and the past is nothing more than the accumulation of futures that are now our past. So, rather than see the hand of the past always shaping the future, perhaps it can be seen in reverse, with the past — in the sense of our understanding of it — being shaped by our orientation to the future.
     </div>
-    <ul class="choices">
-      <li>역사가들은 과거 사건을 객관적으로 기록하기 위해 현재의 편견을 배제해야 한다.</li>
-      <li>과거에 대한 우리의 이해는 미래에 대한 지향에 의해 형성된다.</li>
-      <li>혁명적 운동은 과거의 영웅적 시대를 모델로 삼아 미래를 설계한다.</li>
-      <li>미래에 대한 불확실성이 클수록 역사 연구에 대한 관심이 높아진다.</li>
-      <li>역사 서술은 후세대에게 공정한 미래 방향을 제시하는 데 목적이 있다.</li>
+    <ul class="choices" id="q7" data-answer="1">
+      <li onclick="selectChoice(this)">역사가들은 과거 사건을 객관적으로 기록하기 위해 현재의 편견을 배제해야 한다.</li>
+      <li onclick="selectChoice(this)">과거에 대한 우리의 이해는 미래에 대한 지향에 의해 형성된다.</li>
+      <li onclick="selectChoice(this)">혁명적 운동은 과거의 영웅적 시대를 모델로 삼아 미래를 설계한다.</li>
+      <li onclick="selectChoice(this)">미래에 대한 불확실성이 클수록 역사 연구에 대한 관심이 높아진다.</li>
+      <li onclick="selectChoice(this)">역사 서술은 후세대에게 공정한 미래 방향을 제시하는 데 목적이 있다.</li>
     </ul>
   </div>
 
@@ -511,12 +545,12 @@
     <div class="q-passage">
       Humans excel at visual imagery. Our brains evolved this ability to create an internal mental picture or model of the world in which we can rehearse forthcoming actions, without the risks or the penalties of doing them in the real world. There are even hints from brain-imaging studies by Harvard University psychologist Steve Kosslyn showing that your brain uses the same regions to imagine a scene as when you actually view one. But evolution has seen to it that such internally generated representations are never as authentic as the real thing. This is a wise bit of self-restraint on your genes' part. If your internal model of the world were a perfect substitute, then anytime you felt hungry you could simply imagine yourself at a banquet, consuming a feast. You would have no incentive to find real food and would soon starve to death. As the Bard said, "You cannot cloy the hungry edge of appetite by bare imagination of a feast."
     </div>
-    <ul class="choices">
-      <li>인간의 시각적 상상력은 실제 경험을 완벽히 대체할 수 있는 수준에 이르렀다.</li>
-      <li>뇌는 상상과 실제 지각에 동일한 영역을 사용하여 현실을 효율적으로 처리한다.</li>
-      <li>진화는 내적 심상이 현실을 완전히 대체하지 못하도록 의도적으로 한계를 두었다.</li>
-      <li>인간의 생존 본능은 식욕보다 시각적 자극에 더 강하게 반응하도록 설계되었다.</li>
-      <li>정신적 시연은 실제 행동의 위험성을 줄여주기 때문에 진화적으로 유리하다.</li>
+    <ul class="choices" id="q8" data-answer="3">
+      <li onclick="selectChoice(this)">인간의 시각적 상상력은 실제 경험을 완벽히 대체할 수 있는 수준에 이르렀다.</li>
+      <li onclick="selectChoice(this)">뇌는 상상과 실제 지각에 동일한 영역을 사용하여 현실을 효율적으로 처리한다.</li>
+      <li onclick="selectChoice(this)">진화는 내적 심상이 현실을 완전히 대체하지 못하도록 의도적으로 한계를 두었다.</li>
+      <li onclick="selectChoice(this)">인간의 생존 본능은 식욕보다 시각적 자극에 더 강하게 반응하도록 설계되었다.</li>
+      <li onclick="selectChoice(this)">정신적 시연은 실제 행동의 위험성을 줄여주기 때문에 진화적으로 유리하다.</li>
     </ul>
   </div>
 
@@ -531,12 +565,12 @@
     <div class="q-passage">
       The word migration is almost always reported in the popular media and even in scientific literature as a problem or a crisis. For example, migrants are assumed to overcrowd cities, clog up labor markets, and increase poverty. The other questionable assumption is that most migration is involuntary — people fleeing natural or man-made disasters. The reality, however, is more complex, and many migrants are simply seeking greater economic opportunity. Of course migration can and does create social and economic problems. But migration can also be a solution for many preexisting problems. For example, out-migration generally redistributes workers from places of labor surplus to areas where there is greater demand or more opportunity. Migration is generally selective of persons who are younger, healthier, more flexible, and more willing to endure hardship in hopes of a better life relative to their prospects in their places of origin. Most research that examines long-term outcomes of migration, including remittances and intergenerational mobility, finds positive long-term effects on places of origin and destination.
     </div>
-    <ul class="choices">
-      <li>이민자들은 주로 자연재해나 분쟁을 피해 어쩔 수 없이 이동하는 경우가 대부분이다.</li>
-      <li>이민을 위기로만 보는 시각은 이민이 가져올 수 있는 긍정적 측면을 간과한다.</li>
-      <li>선진국에서의 이민자 유입은 노동 시장 과잉 공급으로 임금 하락을 초래한다.</li>
-      <li>이민 연구는 이민자의 경제적 동기보다 사회적 적응 문제에 집중해야 한다.</li>
-      <li>이민 문제는 개별 국가의 노력만으로 해결될 수 없으며 국제 협력이 필수적이다.</li>
+    <ul class="choices" id="q9" data-answer="2">
+      <li onclick="selectChoice(this)">이민자들은 주로 자연재해나 분쟁을 피해 어쩔 수 없이 이동하는 경우가 대부분이다.</li>
+      <li onclick="selectChoice(this)">이민을 위기로만 보는 시각은 이민이 가져올 수 있는 긍정적 측면을 간과한다.</li>
+      <li onclick="selectChoice(this)">선진국에서의 이민자 유입은 노동 시장 과잉 공급으로 임금 하락을 초래한다.</li>
+      <li onclick="selectChoice(this)">이민 연구는 이민자의 경제적 동기보다 사회적 적응 문제에 집중해야 한다.</li>
+      <li onclick="selectChoice(this)">이민 문제는 개별 국가의 노력만으로 해결될 수 없으며 국제 협력이 필수적이다.</li>
     </ul>
   </div>
 
@@ -553,6 +587,12 @@
     </div>
     <p style="font-size:0.85rem;color:#888;">① which &nbsp;&nbsp; ② their &nbsp;&nbsp; ③ cloudier &nbsp;&nbsp; ④ mathematical</p>
   </div>
+
+  <div class="submit-bar">
+    <button class="submit-btn" onclick="submitSet('set3', [9,10,11,12])">📝 제출하고 채점하기</button>
+    <button class="reset-btn" onclick="resetSet('set3', [9,10,11,12])">↺ 다시 풀기</button>
+  </div>
+  <div id="score-set3" class="score-board hidden"></div>
 
   <button class="toggle-btn" onclick="toggleSection('ans3')">▼ 정답 및 해설 보기</button>
   <div id="ans3" class="hidden">
@@ -669,12 +709,12 @@
     <div class="q-passage">
       We might forget an anecdote about a stranger because it makes few connections with our existing associations, but we won't forget a piece of gossip about our cousin. There's one complex network that is larger and quicker to access than all others — the self. We've been thinking about ourselves our whole lives. So if a new piece of information has something to do with us, it will be more easily and thoroughly processed. <span class="underline">It hits even closer to home than our actual home</span> — we can take a vacation away from our home, but not from ourselves. The most effective communicators find ways to make the abstract personal. Consider the warning that law schools give to motivate first-year law students concerning the rigors of their program. Hearing that the first-year dropout rate is 33% is an abstract statistic. "Look to your left, look to your right. One of the three of you won't be joining us next fall" wakes up the self.
     </div>
-    <ul class="choices">
-      <li>자기 자신에 관한 정보는 집에서 멀리 떠나 있을 때 더 잘 기억된다.</li>
-      <li>자기와 관련된 정보는 실제 집보다도 더 깊이 우리 내면에 닿는다.</li>
-      <li>집이라는 공간은 자기 자신을 돌아볼 수 있는 가장 친밀한 장소이다.</li>
-      <li>자기 자신에 관한 소문은 낯선 사람에 관한 것보다 기억에서 빨리 사라진다.</li>
-      <li>추상적 정보를 개인화하면 학습 효과는 높아지지만 감정적 부담도 커진다.</li>
+    <ul class="choices" id="q10" data-answer="3">
+      <li onclick="selectChoice(this)">자기 자신에 관한 정보는 집에서 멀리 떠나 있을 때 더 잘 기억된다.</li>
+      <li onclick="selectChoice(this)">자기와 관련된 정보는 실제 집보다도 더 깊이 우리 내면에 닿는다.</li>
+      <li onclick="selectChoice(this)">집이라는 공간은 자기 자신을 돌아볼 수 있는 가장 친밀한 장소이다.</li>
+      <li onclick="selectChoice(this)">자기 자신에 관한 소문은 낯선 사람에 관한 것보다 기억에서 빨리 사라진다.</li>
+      <li onclick="selectChoice(this)">추상적 정보를 개인화하면 학습 효과는 높아지지만 감정적 부담도 커진다.</li>
     </ul>
   </div>
 
@@ -689,12 +729,12 @@
     <div class="q-passage">
       Sister Carla wanted to help the Hansen's patients in as many ways as she could. She raised pigs with the patients to help them become economically independent. She started to learn Korean so she could understand each individual's problems more deeply. She struggled with the language at first, but after about two years, she was able to communicate with local people freely and truly understand the patients' specific challenges. Additionally, she went to a hospital in Spain to study Hansen's disease and earn a nurse's assistant certification. When she first began treating Hansen's patients, she was able to treat them with only the small amount of medicine she received from German aid agencies. The saddest thing at the time was not the fact that there was a lack of medicine, but the prejudice towards the Hansen's patients. Because of that, the children of Hansen's patients were not accepted by normal schools, Sister Carla said. So she founded a school for the children of Hansen's patients in the village. Otherwise, more than a hundred children wouldn't have received proper education. Her love for the Hansen's patients is also reflected in her Korean name, Kang Kalla. She adopted the Korean family name Kang when the first patient she met at the Hoam Village told her, "I would really like you to use my family name." As her personal name, she decided to use Kalla, which is the Korean pronunciation of her Catholic name, Carla.
     </div>
-    <ul class="choices">
-      <li>Sister Carla는 한센병 환자들의 경제적 자립을 위해 소를 함께 키웠다.</li>
-      <li>그녀는 한국어를 배우기 시작한 지 약 1년 만에 자유롭게 소통할 수 있었다.</li>
-      <li>그녀는 독일 현지 병원에서 한센병을 공부하고 간호조무사 자격증을 취득했다.</li>
-      <li>그녀가 처음 환자를 치료할 때 가장 슬픈 것은 약 부족이 아닌 편견이었다.</li>
-      <li>그녀의 한국 이름 '강깔라'에서 '깔라'는 첫 번째로 만난 환자의 성씨이다.</li>
+    <ul class="choices" id="q11" data-answer="2">
+      <li onclick="selectChoice(this)">Sister Carla는 한센병 환자들의 경제적 자립을 위해 소를 함께 키웠다.</li>
+      <li onclick="selectChoice(this)">그녀는 한국어를 배우기 시작한 지 약 1년 만에 자유롭게 소통할 수 있었다.</li>
+      <li onclick="selectChoice(this)">그녀는 독일 현지 병원에서 한센병을 공부하고 간호조무사 자격증을 취득했다.</li>
+      <li onclick="selectChoice(this)">그녀가 처음 환자를 치료할 때 가장 슬픈 것은 약 부족이 아닌 편견이었다.</li>
+      <li onclick="selectChoice(this)">그녀의 한국 이름 '강깔라'에서 '깔라'는 첫 번째로 만난 환자의 성씨이다.</li>
     </ul>
   </div>
 
@@ -709,12 +749,12 @@
     <div class="q-passage">
       Over time Kéré's work has expanded well beyond Africa. It now includes temporary and permanent structures in Denmark, Germany, Italy, Switzerland, the UK, and the USA. Perhaps not too surprisingly, his works outside of Africa are influenced by his experiences in Gando. A perfect example is the colorful Serpentine Pavilion in London. Since the year 2000, the Serpentine Gallery in the UK has annually invited distinguished architects from around the world to design a pavilion, which provides a place of rest for visitors. In 2017, the honor was extended to Kéré. Drawing inspiration from his hometown, where locals would gather to work, converse, and study beneath the shade of trees, he modeled his design after a large tree. The pavilion's roof, resembling the wide branches of a tree, includes a transparent layer that allows sunlight to spread into the pavilion below. Visitors may enter the pavilion through one of its four entrances and sit around the central ring to look up at the sky. The pavilion's exterior walls, shaped like triangles and made of blue wooden blocks, reflect Kéré's cultural heritage. In his hometown, residents traditionally wear blue clothing during times of celebration, and the triangles symbolize luck and confidence. Holes carved in the walls let in light to promote an airy, bright atmosphere, and a gap between the roof and walls ensures a lot of air circulation. The roof's unique funnel design channels rainwater toward the building's center. During rainfall, the water gathers and pours down like a waterfall. It is then sent through a drainage system for the purpose of watering plants.
     </div>
-    <ul class="choices">
-      <li>Kéré는 2000년부터 Serpentine Gallery의 파빌리온 설계에 매년 초청받았다.</li>
-      <li>파빌리온의 지붕은 나무의 넓은 가지를 본뜬 디자인으로, 햇빛을 차단하는 역할을 한다.</li>
-      <li>방문객은 파빌리온의 네 곳의 입구 중 하나를 통해 들어갈 수 있다.</li>
-      <li>외벽의 삼각형 모양은 Kéré 고향의 전통적인 건축 양식에서 유래한 것이다.</li>
-      <li>지붕의 깔때기 디자인은 빗물을 건물 외부로 배출하는 기능을 한다.</li>
+    <ul class="choices" id="q12" data-answer="1">
+      <li onclick="selectChoice(this)">Kéré는 2000년부터 Serpentine Gallery의 파빌리온 설계에 매년 초청받았다.</li>
+      <li onclick="selectChoice(this)">파빌리온의 지붕은 나무의 넓은 가지를 본뜬 디자인으로, 햇빛을 차단하는 역할을 한다.</li>
+      <li onclick="selectChoice(this)">방문객은 파빌리온의 네 곳의 입구 중 하나를 통해 들어갈 수 있다.</li>
+      <li onclick="selectChoice(this)">외벽의 삼각형 모양은 Kéré 고향의 전통적인 건축 양식에서 유래한 것이다.</li>
+      <li onclick="selectChoice(this)">지붕의 깔때기 디자인은 빗물을 건물 외부로 배출하는 기능을 한다.</li>
     </ul>
   </div>
 
@@ -729,14 +769,20 @@
     <div class="q-passage">
       Sister Carla did her best to be there for anyone who needed her help, but sadly she didn't have enough time to care for herself. She developed rheumatism but didn't treat the disease properly because she was busy working for her patients. As a result, her toes became severely twisted. Her twisted toes reminded her neighbors of ginger roots, and so they called her toes "ginger feet." She devoted everything she had to the sick, lonely, and poor while she lived very frugally. She wore a 30-year-old watch on her wrist and kept two pencils shorter than her little finger on her desk. Additionally, Sister Carla lived in the same tiny home for over 50 years. Sister Carla, just like everyone else in Hoam Village, grew old. The beautiful 25-year-old woman aged into a grandma with silver hair. Although many things changed, Sister Carla's desire to sacrifice for others didn't. In addition to helping the surviving Hansen's patients, she continued to care for the elderly every day. Even in her old age, she took them to the hospital, did their dishes, and took care of problems at the bank for them. She even went grocery shopping for them. She used every bit of her time for those in need. She continued working in the community, running a pottery-making program, and sold pottery to help senior citizens in poor neighborhoods.
     </div>
-    <ul class="choices">
-      <li>류머티즘을 제대로 치료하지 않아 발가락이 심하게 휘었다.</li>
-      <li>이웃들은 휘어진 발가락을 생강 뿌리에 빗대어 '생강 발'이라고 불렀다.</li>
-      <li>그녀는 50년이 넘는 세월 동안 같은 작은 집에서 살았다.</li>
-      <li>노년에도 매일 노인들을 위해 병원에 데려가거나 은행 업무를 도왔다.</li>
-      <li>도자기 프로그램을 운영하여 만든 도자기를 지역 박물관에 기증했다.</li>
+    <ul class="choices" id="q13" data-answer="2">
+      <li onclick="selectChoice(this)">류머티즘을 제대로 치료하지 않아 발가락이 심하게 휘었다.</li>
+      <li onclick="selectChoice(this)">이웃들은 휘어진 발가락을 생강 뿌리에 빗대어 '생강 발'이라고 불렀다.</li>
+      <li onclick="selectChoice(this)">그녀는 50년이 넘는 세월 동안 같은 작은 집에서 살았다.</li>
+      <li onclick="selectChoice(this)">노년에도 매일 노인들을 위해 병원에 데려가거나 은행 업무를 도왔다.</li>
+      <li onclick="selectChoice(this)">도자기 프로그램을 운영하여 만든 도자기를 지역 박물관에 기증했다.</li>
     </ul>
   </div>
+
+  <div class="submit-bar">
+    <button class="submit-btn" onclick="submitSet('set4', [13,14,15,16])">📝 제출하고 채점하기</button>
+    <button class="reset-btn" onclick="resetSet('set4', [13,14,15,16])">↺ 다시 풀기</button>
+  </div>
+  <div id="score-set4" class="score-board hidden"></div>
 
   <button class="toggle-btn" onclick="toggleSection('ans4')">▼ 정답 및 해설 보기</button>
   <div id="ans4" class="hidden">
@@ -844,12 +890,12 @@
     <div class="q-passage">
       Humans excel at visual imagery. Our brains evolved this ability to create an internal mental picture or model of the world in which we can rehearse forthcoming actions, without the risks or the penalties of doing them in the real world. There are even hints from brain-imaging studies by Harvard University psychologist Steve Kosslyn showing that your brain uses the same regions to imagine a scene as when you actually view one. But evolution has seen to it that such internally generated representations are never as authentic as the real thing. This is a wise bit of self-restraint on your genes' part. If your internal model of the world were a perfect substitute, then anytime you felt hungry you could simply imagine yourself at a banquet, consuming a feast. You would have no incentive to find real food and would soon starve to death. Evolution, therefore, has ensured that mental imagery remains powerful but <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>, preventing imagination from making reality unnecessary.
     </div>
-    <ul class="choices">
-      <li>universally accessible to all humans regardless of experience</li>
-      <li>deliberately incomplete as a copy of actual experience</li>
-      <li>capable of fully replacing physical needs in extreme conditions</li>
-      <li>more reliable than sensory perception in decision-making</li>
-      <li>gradually enhanced through repeated mental practice</li>
+    <ul class="choices" id="q14" data-answer="4">
+      <li onclick="selectChoice(this)">universally accessible to all humans regardless of experience</li>
+      <li onclick="selectChoice(this)">deliberately incomplete as a copy of actual experience</li>
+      <li onclick="selectChoice(this)">capable of fully replacing physical needs in extreme conditions</li>
+      <li onclick="selectChoice(this)">more reliable than sensory perception in decision-making</li>
+      <li onclick="selectChoice(this)">gradually enhanced through repeated mental practice</li>
     </ul>
   </div>
 
@@ -864,12 +910,12 @@
     <div class="q-passage">
       Many of the barriers to trade exist not because of a lack of markets or customers, but because there are major barriers to getting products to market at competitive prices. Transaction costs are significant for companies — not only the straight exchange costs, but also the cost of converting, paying, and hedging funds just to pay for the goods and services. Having a common currency means that many of those transaction costs disappear and the savings can be reinvested back into firms' productivity and innovation. Basically, useless costs turn into productive costs with longer-term benefits to the whole economy. By unifying some of the currencies, whole economies benefit and grow more than they would as independents. So a common currency provides for <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> that all can benefit from.
     </div>
-    <ul class="choices">
-      <li>a protective barrier against foreign market fluctuations</li>
-      <li>a strong economic foundation</li>
-      <li>equal distribution of wealth among trading partners</li>
-      <li>a mechanism to eliminate all forms of economic inequality</li>
-      <li>increased government control over individual firm decisions</li>
+    <ul class="choices" id="q15" data-answer="3">
+      <li onclick="selectChoice(this)">a protective barrier against foreign market fluctuations</li>
+      <li onclick="selectChoice(this)">a strong economic foundation</li>
+      <li onclick="selectChoice(this)">equal distribution of wealth among trading partners</li>
+      <li onclick="selectChoice(this)">a mechanism to eliminate all forms of economic inequality</li>
+      <li onclick="selectChoice(this)">increased government control over individual firm decisions</li>
     </ul>
   </div>
 
@@ -884,14 +930,20 @@
     <div class="q-passage">
       When we get an unfavorable outcome, in some ways the last thing we want to hear is that the process was fair. As outraging as the combination of an unfavorable outcome and an unfair process is, this combination also brings with it a consolation prize: the possibility of attributing the bad outcome to something other than ourselves. We may reassure ourselves by believing that our bad outcome had little to do with us and everything to do with the unfair process. If the process is fair, however, we cannot nearly as easily externalize the outcome; we got what we got fair and square. When the process is fair we believe that our outcome is deserved, which is another way of saying that there must have been something about ourselves (what we did or who we are) that caused the outcome. In short, a fair process forces us to <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span> for negative results.
     </div>
-    <ul class="choices">
-      <li>blame external factors such as luck or timing</li>
-      <li>demand compensation from the system</li>
-      <li>take personal responsibility</li>
-      <li>compare our results with those of others</li>
-      <li>reject the legitimacy of the evaluation criteria</li>
+    <ul class="choices" id="q16" data-answer="5">
+      <li onclick="selectChoice(this)">blame external factors such as luck or timing</li>
+      <li onclick="selectChoice(this)">demand compensation from the system</li>
+      <li onclick="selectChoice(this)">take personal responsibility</li>
+      <li onclick="selectChoice(this)">compare our results with those of others</li>
+      <li onclick="selectChoice(this)">reject the legitimacy of the evaluation criteria</li>
     </ul>
   </div>
+
+  <div class="submit-bar">
+    <button class="submit-btn" onclick="submitSet('set5', [17,18,19,20])">📝 제출하고 채점하기</button>
+    <button class="reset-btn" onclick="resetSet('set5', [17,18,19,20])">↺ 다시 풀기</button>
+  </div>
+  <div id="score-set5" class="score-board hidden"></div>
 
   <button class="toggle-btn" onclick="toggleSection('ans5')">▼ 정답 및 해설 보기</button>
   <div id="ans5" class="hidden">
@@ -1002,12 +1054,12 @@
     <div class="q-passage">
       It's often said that those who can't do, teach. It would be more accurate to say that those who can do, can't teach the basics. A great deal of expert knowledge is implicit, not explicit. The further you progress toward mastery, the less conscious awareness you often have of the fundamentals. Experiments show that skilled golfers and wine aficionados have a hard time describing their putting and tasting techniques — even asking them to explain their approaches is enough to interfere with their performance, so they often stay on autopilot. When I first saw an elite diver do four and a half somersaults, I asked how he managed to spin so fast. His answer: "Just go up in a ball." Experts often have an intuitive understanding of a route, but they struggle to clearly express all the steps to take. Their brain dump is partially filled with garbage. This suggests that true mastery actually involves <span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>.
     </div>
-    <ul class="choices">
-      <li>a growing ability to explain fundamentals to beginners</li>
-      <li>a loss of conscious access to the very skills one has mastered</li>
-      <li>the deliberate effort to record all techniques in writing</li>
-      <li>an increased dependence on verbal instruction from coaches</li>
-      <li>a heightened awareness of each individual step in performance</li>
+    <ul class="choices" id="q17" data-answer="5">
+      <li onclick="selectChoice(this)">a growing ability to explain fundamentals to beginners</li>
+      <li onclick="selectChoice(this)">a loss of conscious access to the very skills one has mastered</li>
+      <li onclick="selectChoice(this)">the deliberate effort to record all techniques in writing</li>
+      <li onclick="selectChoice(this)">an increased dependence on verbal instruction from coaches</li>
+      <li onclick="selectChoice(this)">a heightened awareness of each individual step in performance</li>
     </ul>
   </div>
 
@@ -1069,14 +1121,20 @@
     <div class="q-passage" style="margin-top:4px;">
       <strong>(C)</strong> Even countries with extremely productive agricultural sectors are not fully self-sufficient in all food items. The United States, for example, depends on imports for its supply of coffee, tea, bananas and other tropical products. In general, the problem of assuring adequate food supplies is solved by relying on both domestic production and imports.
     </div>
-    <ul class="choices">
-      <li>(A) – (B) – (C)</li>
-      <li>(A) – (C) – (B)</li>
-      <li>(B) – (A) – (C)</li>
-      <li>(B) – (C) – (A)</li>
-      <li>(C) – (A) – (B)</li>
+    <ul class="choices" id="q18" data-answer="2">
+      <li onclick="selectChoice(this)">(A) – (B) – (C)</li>
+      <li onclick="selectChoice(this)">(A) – (C) – (B)</li>
+      <li onclick="selectChoice(this)">(B) – (A) – (C)</li>
+      <li onclick="selectChoice(this)">(B) – (C) – (A)</li>
+      <li onclick="selectChoice(this)">(C) – (A) – (B)</li>
     </ul>
   </div>
+
+  <div class="submit-bar">
+    <button class="submit-btn" onclick="submitSet('set6', [21,22,23,24])">📝 제출하고 채점하기</button>
+    <button class="reset-btn" onclick="resetSet('set6', [21,22,23,24])">↺ 다시 풀기</button>
+  </div>
+  <div id="score-set6" class="score-board hidden"></div>
 
   <button class="toggle-btn" onclick="toggleSection('ans6')">▼ 정답 및 해설 보기</button>
   <div id="ans6" class="hidden">
@@ -1199,12 +1257,12 @@
     <div class="q-passage" style="margin-top:4px;">
       <strong>(C)</strong> This is an incredible gift. We can see parts of space, parts of our universe, as they were many years ago. The further we can collect light from, the further back in time we can look.
     </div>
-    <ul class="choices">
-      <li>(A) – (B) – (C)</li>
-      <li>(A) – (C) – (B)</li>
-      <li>(B) – (A) – (C)</li>
-      <li>(C) – (A) – (B)</li>
-      <li>(C) – (B) – (A)</li>
+    <ul class="choices" id="q19" data-answer="2">
+      <li onclick="selectChoice(this)">(A) – (B) – (C)</li>
+      <li onclick="selectChoice(this)">(A) – (C) – (B)</li>
+      <li onclick="selectChoice(this)">(B) – (A) – (C)</li>
+      <li onclick="selectChoice(this)">(C) – (A) – (B)</li>
+      <li onclick="selectChoice(this)">(C) – (B) – (A)</li>
     </ul>
   </div>
 
@@ -1282,6 +1340,12 @@
       <div class="row-item">⑤ blunt</div><div class="row-item">enhancing</div>
     </div>
   </div>
+
+  <div class="submit-bar">
+    <button class="submit-btn" onclick="submitSet('set7', [25,26,27,28])">📝 제출하고 채점하기</button>
+    <button class="reset-btn" onclick="resetSet('set7', [25,26,27,28])">↺ 다시 풀기</button>
+  </div>
+  <div id="score-set7" class="score-board hidden"></div>
 
   <button class="toggle-btn" onclick="toggleSection('ans7')">▼ 정답 및 해설 보기</button>
   <div id="ans7" class="hidden">
@@ -1382,6 +1446,7 @@
 </div>
 
 <script>
+// 탭 전환
 function showTab(id, btn) {
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
   document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
@@ -1389,6 +1454,8 @@ function showTab(id, btn) {
   btn.classList.add('active');
   window.scrollTo({top:0,behavior:'smooth'});
 }
+
+// 해설 토글
 function toggleSection(id) {
   const el = document.getElementById(id);
   const btn = el.previousElementSibling;
@@ -1399,6 +1466,85 @@ function toggleSection(id) {
     el.classList.add('hidden');
     btn.textContent = '▼ 정답 및 해설 보기';
   }
+}
+
+// 배점 맵
+const scoreMap = {
+  1:3.8, 2:3.6, 3:3.8, 4:3.5,
+  5:3.2, 6:3.6, 7:3.4, 8:3.5,
+  9:4.1, 10:4.0, 11:3.8, 12:4.0,
+  13:3.3, 14:3.4, 15:3.1, 16:3.3,
+  17:3.4, 18:3.7, 19:3.6, 20:3.7,
+  21:3.7, 22:3.0, 23:2.9, 24:3.1,
+  25:4.0, 26:3.9, 27:4.2, 28:4.1
+};
+
+// 선지 클릭
+function selectChoice(li) {
+  const ul = li.closest('ul');
+  if (ul.classList.contains('answered')) return;
+  ul.querySelectorAll('li').forEach(l => l.classList.remove('selected'));
+  li.classList.add('selected');
+}
+
+// 제출 채점
+function submitSet(setId, qNums) {
+  let correct = 0, total = qNums.length;
+  let earnedScore = 0, totalScore = 0;
+  let detail = [];
+
+  qNums.forEach(qn => {
+    const ul = document.getElementById('q' + qn);
+    if (!ul) return;
+    const ans = parseInt(ul.dataset.answer);
+    const items = ul.querySelectorAll('li');
+    const selected = ul.querySelector('li.selected');
+    const selectedIdx = selected ? Array.from(items).indexOf(selected) + 1 : 0;
+    const maxScore = scoreMap[qn] || 0;
+    totalScore += maxScore;
+
+    ul.classList.add('answered');
+
+    if (selectedIdx === ans) {
+      selected.classList.remove('selected');
+      selected.classList.add('correct');
+      correct++;
+      earnedScore += maxScore;
+      detail.push(`${qn}번 ✅`);
+    } else {
+      if (selected) {
+        selected.classList.remove('selected');
+        selected.classList.add('wrong');
+      }
+      items[ans - 1].classList.add('show-correct');
+      detail.push(`${qn}번 ❌`);
+    }
+  });
+
+  // 점수판 표시
+  const board = document.getElementById('score-' + setId);
+  board.classList.remove('hidden');
+  const pct = Math.round(earnedScore / totalScore * 100);
+  const grade = pct === 100 ? '🏆 만점!' : pct >= 75 ? '👍 잘했어요!' : pct >= 50 ? '💪 조금 더 노력해봐요!' : '📖 다시 복습해봐요!';
+  board.innerHTML = `
+    <div class="score-main">${correct} / ${total} 정답</div>
+    <div class="score-sub">${detail.join(' &nbsp; ')} &nbsp;｜&nbsp; 획득 점수 ${earnedScore.toFixed(1)}점 / ${totalScore.toFixed(1)}점</div>
+    <div class="score-grade">${grade}</div>
+  `;
+}
+
+// 다시 풀기
+function resetSet(setId, qNums) {
+  qNums.forEach(qn => {
+    const ul = document.getElementById('q' + qn);
+    if (!ul) return;
+    ul.classList.remove('answered');
+    ul.querySelectorAll('li').forEach(li => {
+      li.classList.remove('selected','correct','wrong','show-correct');
+    });
+  });
+  const board = document.getElementById('score-' + setId);
+  if (board) board.classList.add('hidden');
 }
 </script>
 </body>
